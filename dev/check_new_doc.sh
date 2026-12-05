@@ -1,0 +1,65 @@
+#!/bin/bash
+# コミットの前の、作業中の文書の点検（dev/public_release_review.md の3-2節）。
+# check_before_push.sh はコミット済みの内容を見るので、まだGitに入っていない新しい文書は、これで点検する。
+# 読み取りだけで、ファイルを変えない。--external を付けたときだけ、外部のURLにHEADの要求を送る。
+# 使い方: bash dev/check_new_doc.sh [--external] <Markdownのファイル>...
+# 各見出しの下に何も表示されなければ問題ない（外部のURLは、200以外の行を調べる）。
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+EXTERNAL=0
+if [ "${1:-}" = "--external" ]; then EXTERNAL=1; shift; fi
+if [ $# -eq 0 ]; then echo "使い方: bash dev/check_new_doc.sh [--external] <Markdownのファイル>..."; exit 2; fi
+for f in "$@"; do [ -f "$f" ] || { echo "ファイルが無い: $f"; exit 2; }; done
+
+EXCL='users\.noreply\.github\.com|noreply@anthropic\.com|@example\.(com|org)|git@github\.com'
+MAIL='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+PATHS='/home/[a-z][a-z0-9_-]*|[A-Za-z]:\\+Users\\+|/mnt/c/Users/|/tmp/claude'
+
+echo "== メールアドレス・ユーザー名入りのパス"
+grep -nHE "$MAIL" "$@" | grep -vE "$EXCL" | cut -c1-200
+grep -nHE "$PATHS" "$@" | cut -c1-200
+
+echo "== 40文字以上続く英文（公式の文書の逐語の抜粋でないかを読む。リンクのURLは除く）"
+sed -E 's/\]\([^)]*\)/]()/g' "$@" | grep -oE '[A-Za-z][A-Za-z ,.!-]{40,}' | sort -u
+
+echo "== 文書間のリンク切れ・見出しの無いアンカー"
+python3 -I - "$@" <<'PY'
+import pathlib, re, sys
+
+def anchors(md):
+    """GitHubの見出しのアンカーを作る（英字は小文字、記号を除き、空白を - にする）。"""
+    out = set()
+    for line in md.read_text(encoding='utf-8').splitlines():
+        m = re.match(r'#+\s+(.*)', line)
+        if m:
+            a = re.sub(r'[^\w\- ]', '', m.group(1).strip().lower()).replace(' ', '-')
+            out.add(a)
+    return out
+
+bad = 0
+for name in sys.argv[1:]:
+    md = pathlib.Path(name)
+    for n, line in enumerate(md.read_text(encoding='utf-8').splitlines(), 1):
+        for target in re.findall(r'\]\(([^)\s]+)\)', line):
+            if re.match(r'[a-z]+:', target):
+                continue
+            path, _, frag = target.partition('#')
+            dest = (md.parent / path).resolve() if path else md.resolve()
+            if not dest.exists():
+                bad += 1
+                print(f'{md}:{n}: 無い: {target}')
+            elif frag and dest.suffix == '.md' and frag not in anchors(dest):
+                bad += 1
+                print(f'{md}:{n}: 見出しが無い: {target}')
+print(f'リンク切れ: {bad}件')
+PY
+
+echo "== 外部のURL（--external のときは状態コードも。GitHubの blob は raw.githubusercontent.com の同じパスで確かめる）"
+URLS=$(grep -ohP 'https?://[^ )>|`）、。]+' "$@" | sort -u)
+for u in $URLS; do
+    if [ "$EXTERNAL" -eq 0 ]; then echo "$u"; continue; fi
+    r=$(echo "$u" | sed -E 's#^https://github\.com/([^/]+)/([^/]+)/blob/#https://raw.githubusercontent.com/\1/\2/#')
+    c=$(curl -s -o /dev/null -w '%{http_code}' -I -L --max-time 20 "$r")
+    echo "$c $u"
+done
