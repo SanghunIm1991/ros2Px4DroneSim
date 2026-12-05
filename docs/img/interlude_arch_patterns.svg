@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 615" width="1170" height="615" font-family="'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif" font-size="14" role="img" aria-label="ROS 2の置き場所の4つのパターン。行がパターン、列が置き場所で、左の列は地上、中央の列は機体に載せるLinuxのコンピュータ、右の列はフライトコントローラ（PX4）。【A】地上のPCに、QGC・ROS 2のノード・Agentを置き、MAVLinkとuXRCE-DDSを無線でフライトコントローラへ直接通す。【B】地上局（QGC。ノートPC・手持ちの地上局等）は無線のMAVLinkでコンパニオンコンピュータ（ROS 2・Agent・MAVLink Router）につながり、コンパニオンコンピュータとフライトコントローラは線でuXRCE-DDSとMAVLinkをやり取りする。【C】Bと同じ機体の構成に加え、地上のPCでもROS 2を動かし（RViz2・高い層の指示）、無線でMAVLinkとROS 2の通信を通す。【D】地上局（QGC。ノートPC・手持ちの地上局等）は無線のMAVLinkで、一体型の基板のLinux側（ROS 2・Agent）につながり、Linux側とフライトコントローラ側（PX4）は、1枚の基板・1つの箱の中の線でつながる">
+<title>ROS 2の置き場所の4つのパターン。行がパターン、列が置き場所で、左の列は地上、中央の列は機体に載せるLinuxのコンピュータ、右の列はフライトコントローラ（PX4）。【A】地上のPCに、QGC・ROS 2のノード・Agentを置き、MAVLinkとuXRCE-DDSを無線でフライトコントローラへ直接通す。【B】地上局（QGC。ノートPC・手持ちの地上局等）は無線のMAVLinkでコンパニオンコンピュータ（ROS 2・Agent・MAVLink Router）につながり、コンパニオンコンピュータとフライトコントローラは線でuXRCE-DDSとMAVLinkをやり取りする。【C】Bと同じ機体の構成に加え、地上のPCでもROS 2を動かし（RViz2・高い層の指示）、無線でMAVLinkとROS 2の通信を通す。【D】地上局（QGC。ノートPC・手持ちの地上局等）は無線のMAVLinkで、一体型の基板のLinux側（ROS 2・Agent）につながり、Linux側とフライトコントローラ側（PX4）は、1枚の基板・1つの箱の中の線でつながる</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="1170" height="615" fill="#ffffff"/>
+<g fill="#1a1a1a">
+<path d="M270,95 L900,95" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M270,235 L460,235" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M710,235 L900,235" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M270,375 L460,375" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M710,375 L900,375" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M270,515 L460,515" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M710,515 L900,515" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<rect x="20" y="50" width="250" height="90" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="900" y="50" width="250" height="90" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="20" y="190" width="250" height="90" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="900" y="190" width="250" height="90" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="460" y="190" width="250" height="90" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="20" y="330" width="250" height="90" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="900" y="330" width="250" height="90" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="460" y="330" width="250" height="90" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="20" y="470" width="250" height="90" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="900" y="470" width="250" height="90" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="460" y="470" width="250" height="90" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="145" y="79" text-anchor="middle" font-weight="bold">【A】地上のPC</text>
+<text x="145" y="99" text-anchor="middle">QGC・ROS 2の</text>
+<text x="145" y="119" text-anchor="middle">ノード・Agent</text>
+<text x="1025" y="89" text-anchor="middle" font-weight="bold">フライトコントローラ</text>
+<text x="1025" y="109" text-anchor="middle">PX4</text>
+<text x="145" y="219" text-anchor="middle" font-weight="bold">【B】地上局（QGC）</text>
+<text x="145" y="239" text-anchor="middle">ノートPC・</text>
+<text x="145" y="259" text-anchor="middle">手持ちの地上局等</text>
+<text x="1025" y="229" text-anchor="middle" font-weight="bold">フライトコントローラ</text>
+<text x="1025" y="249" text-anchor="middle">PX4</text>
+<text x="585" y="219" text-anchor="middle" font-weight="bold">コンパニオン</text>
+<text x="585" y="239" text-anchor="middle">ROS 2・Agent・</text>
+<text x="585" y="259" text-anchor="middle">MAVLink Router</text>
+<text x="145" y="359" text-anchor="middle" font-weight="bold">【C】地上のPC</text>
+<text x="145" y="379" text-anchor="middle">QGC・ROS 2の</text>
+<text x="145" y="399" text-anchor="middle">RViz2・高い層の指示</text>
+<text x="1025" y="369" text-anchor="middle" font-weight="bold">フライトコントローラ</text>
+<text x="1025" y="389" text-anchor="middle">PX4</text>
+<text x="585" y="359" text-anchor="middle" font-weight="bold">コンパニオン</text>
+<text x="585" y="379" text-anchor="middle">ROS 2: Agent・</text>
+<text x="585" y="399" text-anchor="middle">計画・自作のノード</text>
+<text x="145" y="499" text-anchor="middle" font-weight="bold">【D】地上局（QGC）</text>
+<text x="145" y="519" text-anchor="middle">ノートPC・</text>
+<text x="145" y="539" text-anchor="middle">手持ちの地上局等</text>
+<text x="1025" y="509" text-anchor="middle" font-weight="bold">一体型のFC側</text>
+<text x="1025" y="529" text-anchor="middle">PX4</text>
+<text x="585" y="499" text-anchor="middle" font-weight="bold">一体型のLinux側</text>
+<text x="585" y="519" text-anchor="middle">ROS 2・Agent</text>
+<text x="585" y="539" text-anchor="middle">1枚の基板・1つの箱</text>
+<text x="585" y="87" text-anchor="middle" font-size="13">MAVLink・uXRCE-DDS</text>
+<text x="585" y="117" text-anchor="middle" font-size="13">（無線）</text>
+<text x="365" y="227" text-anchor="middle" font-size="13">MAVLink</text>
+<text x="365" y="257" text-anchor="middle" font-size="13">（無線）</text>
+<text x="805" y="227" text-anchor="middle" font-size="13">uXRCE-DDS・MAVLink</text>
+<text x="805" y="257" text-anchor="middle" font-size="13">（線）</text>
+<text x="365" y="367" text-anchor="middle" font-size="13">MAVLink・ROS 2</text>
+<text x="365" y="397" text-anchor="middle" font-size="13">（無線）</text>
+<text x="805" y="367" text-anchor="middle" font-size="13">uXRCE-DDS・MAVLink</text>
+<text x="805" y="397" text-anchor="middle" font-size="13">（線）</text>
+<text x="365" y="507" text-anchor="middle" font-size="13">MAVLink</text>
+<text x="365" y="537" text-anchor="middle" font-size="13">（無線）</text>
+<text x="805" y="507" text-anchor="middle" font-size="13">uXRCE-DDS・MAVLink</text>
+<text x="805" y="537" text-anchor="middle" font-size="13">（基板の中）</text>
+<text x="145" y="30" text-anchor="middle" font-size="13">地上</text>
+<text x="585" y="30" text-anchor="middle" font-size="13">機体のLinux（コンパニオン等）</text>
+<text x="1025" y="30" text-anchor="middle" font-size="13">機体のフライトコントローラ</text>
+<rect x="20" y="582" width="20" height="14" rx="3" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<text x="48" y="595">地上局だけ（ROS 2は動かない）</text>
+<rect x="460" y="582" width="20" height="14" rx="3" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="488" y="595">ROS 2が動くコンピュータ</text>
+<rect x="900" y="582" width="20" height="14" rx="3" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<text x="928" y="595">PX4（フライトコントローラ）</text>
+</g></svg>

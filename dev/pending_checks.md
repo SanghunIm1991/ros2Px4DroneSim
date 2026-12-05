@@ -149,3 +149,11 @@
 | 6-1節 | QGCをつないだときのT1の表示と、Gazeboの画面の機体の見え方 | `Ready for takeoff!`。細い十字のアームと小さな箱の機体 |
 | 6-2節・7-2節 | 章の手順のとおり（QGCで離陸させ、`pxh>` で打つ）にしたときの `listener actuator_outputs`・`listener hover_thrust_estimate` の表示の形と、最初に表示されるインスタンスがモーターの指令か | 既定のままでは4つの値が大きくばらつき、フィルタを直すと約990〜995にそろう |
 | 10節 | 模型のフォルダを消した後の `git status`、`make px4_sitl gz_x500` での `+ SYS_AUTOSTART: curr: 4005 -> new: 4001` と、値が既定に戻ること | `nothing to commit, working tree clean`（直接の起動では、値が既定に戻ることを確かめた） |
+
+## 間章（[`docs/interlude_system_architecture.md`](../docs/interlude_system_architecture.md)）
+
+2026-12-06に作成。読み物で、コマンドは無い。事実は一次情報で確かめた（[`dev/interlude_system_architecture_notes.md`](interlude_system_architecture_notes.md) の6節）。残りは図の見た目だけ。
+
+| 節 | 確かめること | 今の記述（想定） |
+|---|---|---|
+| 3節・5-1節 | 図（`docs/img/interlude_arch_patterns.svg`・`docs/img/interlude_arch_layers.svg`）とmermaid版の見た目 | 機械点検（はみ出し・重なり・線の交差・mermaid版との文字の照合）は通った。目視は未確認 |

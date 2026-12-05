@@ -146,7 +146,7 @@ Nav2の地図にも、センサの値が届く間隔を見張る設定（`expect
 | 起動の自動化 | 起動の順番（Agent → ドライバ → 計画器 → 自作のノード）と、計画器の有効化（自作のノードが `map` → `base_link` のTFを送り始めてから行う。フェーズ6-2の「つまずきやすい点」の、有効化で止まる場合）を、launchのファイルとNav2のライフサイクルの管理の部品（`lifecycle_manager`）でまとめる。コンパニオンコンピュータの電源を入れたら、OSの仕組み（Linuxのsystemd等）で自動で起動させる | フェーズ6-2の6節の課題5 |
 | シミュレーションと実機の切り替え | トピックの名前・座標系の名前・取り付けの位置などをROS 2のパラメータにし、シミュレーション用と実機用のlaunchのファイルの違いを、中継とドライバのノードの差し替えだけにする | フェーズ6-1の4-3節の終わり |
 | つなぎ方 | Agentの起動の形（シリアルなら口の名前と速さ、Ethernetならポート）と、PX4の側の設定（`UXRCE_DDS_CFG` 等）。DDSのドメインの番号（PX4の `UXRCE_DDS_DOM_ID` と、ROS 2の `ROS_DOMAIN_ID`）をそろえる | フェーズ2の3節 |
-| 地上との通信 | 地上のPCでRViz2を見るなら、無線のLANの上でROS 2の通信が届く範囲と量を考える。届かせなくてよいトピックは、機体の中に閉じる（ROS 2 Jazzyの `ROS_AUTOMATIC_DISCOVERY_RANGE` 等） | なし（この教材では扱っていない） |
+| 地上との通信 | 地上のPCでRViz2を見るなら、無線のLANの上でROS 2の通信が届く範囲と量を考える。届かせなくてよいトピックは、機体の中に閉じる（ROS 2 Jazzyの `ROS_AUTOMATIC_DISCOVERY_RANGE` 等） | [間章（PX4・ROS 2・QGCの置き場所）](interlude_system_architecture.md) の3-3節（考え方だけ。手順は扱っていない） |
 | 記録 | PX4の飛行のログ（ULog。SDカードに記録される）と、ROS 2の記録（rosbag2。`ros2 bag record`）を、両方残す。rosbag2に記録した `/fmu/out/` の `timestamp` は、Agentの動くコンピュータ（実機ではコンパニオンコンピュータ）の時刻に直されている（フェーズ2の4-2節）。ULogの時刻は起動からの時間のままなので、ULogに記録される時刻合わせの状態（`timesync_status`）のずれを使って合わせる（この教材では確かめていない） | フェーズ2の4-2節（時刻の直し方） |
 | 版の固定 | PX4・`px4_msgs`・ROS 2のディストリビューション・Nav2の版を決めて固定する。PX4の版を上げるときは、`px4_msgs` も合わせ、シミュレーションで確かめ直す | 間章（フライトコントローラ）の3-2節の【8】 |
 
@@ -251,7 +251,7 @@ LiDARの取り付けの向きと、座標系の設定を疑う。シミュレー
 
 ## 次へ
 
-学習計画（[`docs/learning_plan.md`](learning_plan.md)）に戻る。PX4の側の製品化の流れを詳しく見たい場合は、[間章（フライトコントローラ）](interlude_flight_controller.md) の3節と4節を読む。
+学習計画（[`docs/learning_plan.md`](learning_plan.md)）に戻る。PX4の側の製品化の流れを詳しく見たい場合は、[間章（フライトコントローラ）](interlude_flight_controller.md) の3節と4節を読む。この章の構成のほかの置き方（ROS 2を地上に置く形・一体型の基板等）と、地上局とのつなぎ方（無線の上のMAVLink）は、[間章（PX4・ROS 2・QGCの置き場所）](interlude_system_architecture.md) で比べる。
 
 ## 出典
 
