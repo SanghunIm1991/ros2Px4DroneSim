@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1490 495" width="1490" height="495" font-family="'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif" font-size="14" role="img" aria-label="Holybro X500 V2 と Pixhawk 6C の中身の図。中央にメインのマイコン（FMU）のSTM32H743があり、PX4がNuttXの上で動く。その上に、基板の中の慣性センサと気圧計（ICM-42688-P・BMI055か BMI088・MS5611）があり、メインのマイコンへ値を送る。メインのマイコンの右には、IOのマイコンのSTM32F103があり、シリアルでつながって、I/O PWM OUTの8つの出力を受け持つ。メインのマイコンの左上のGPS（M8N。磁気センサ付き）は、GPS1の口でメインのマイコンにつながる。左下の機体側のテレメトリの無線（SiK Telemetry Radio V3）は、TELEM1の口でメインのマイコンにつながり、その左の地上局（QGCと、地上側の無線）と、433MHzか915MHzの電波でMAVLinkをやり取りする。メインのマイコンの下には、FMU PWM OUTからの信号で動くESC（BLHeli S 20Aが4つ。中のマイコンは記載なし）があり、その右のモーター（2216 KV920が4つ）に電気を送る">
+<title>Holybro X500 V2 と Pixhawk 6C の中身の図。中央にメインのマイコン（FMU）のSTM32H743があり、PX4がNuttXの上で動く。その上に、基板の中の慣性センサと気圧計（ICM-42688-P・BMI055か BMI088・MS5611）があり、メインのマイコンへ値を送る。メインのマイコンの右には、IOのマイコンのSTM32F103があり、シリアルでつながって、I/O PWM OUTの8つの出力を受け持つ。メインのマイコンの左上のGPS（M8N。磁気センサ付き）は、GPS1の口でメインのマイコンにつながる。左下の機体側のテレメトリの無線（SiK Telemetry Radio V3）は、TELEM1の口でメインのマイコンにつながり、その左の地上局（QGCと、地上側の無線）と、433MHzか915MHzの電波でMAVLinkをやり取りする。メインのマイコンの下には、FMU PWM OUTからの信号で動くESC（BLHeli S 20Aが4つ。中のマイコンは記載なし）があり、その右のモーター（2216 KV920が4つ）に電気を送る</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="1490" height="495" fill="#ffffff"/>
+<g fill="#1a1a1a">
+<path d="M945,140 L945,200" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M495,140 L495,227 L820,227" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M595,350 L595,263 L820,263" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M1070,245 L1220,245" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M270,395 L420,395" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M945,290 L945,350" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1070,395 L1220,395" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="420" y="50" width="250" height="90" rx="8" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<rect x="820" y="50" width="250" height="90" rx="8" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<rect x="820" y="200" width="250" height="90" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="1220" y="200" width="250" height="90" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="20" y="350" width="250" height="90" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="420" y="350" width="250" height="90" rx="8" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<rect x="820" y="350" width="250" height="90" rx="8" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<rect x="1220" y="350" width="250" height="90" rx="8" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<text x="545" y="79" text-anchor="middle" font-weight="bold">GPS</text>
+<text x="545" y="99" text-anchor="middle">M8N</text>
+<text x="545" y="119" text-anchor="middle">（磁気センサ付き）</text>
+<text x="945" y="79" text-anchor="middle" font-weight="bold">基板の中のセンサ</text>
+<text x="945" y="99" text-anchor="middle">ICM-42688-P・BMI055か</text>
+<text x="945" y="119" text-anchor="middle">BMI088・MS5611</text>
+<text x="945" y="229" text-anchor="middle" font-weight="bold">メインのマイコン（FMU）</text>
+<text x="945" y="249" text-anchor="middle">STM32H743</text>
+<text x="945" y="269" text-anchor="middle">PX4・NuttX</text>
+<text x="1345" y="229" text-anchor="middle" font-weight="bold">IOのマイコン</text>
+<text x="1345" y="249" text-anchor="middle">STM32F103</text>
+<text x="1345" y="269" text-anchor="middle">I/O PWM OUT（8）</text>
+<text x="145" y="379" text-anchor="middle" font-weight="bold">地上局</text>
+<text x="145" y="399" text-anchor="middle">QGC・地上側の</text>
+<text x="145" y="419" text-anchor="middle">無線</text>
+<text x="545" y="379" text-anchor="middle" font-weight="bold">機体側の無線</text>
+<text x="545" y="399" text-anchor="middle">SiK Telemetry</text>
+<text x="545" y="419" text-anchor="middle">Radio V3</text>
+<text x="945" y="379" text-anchor="middle" font-weight="bold">ESC×4</text>
+<text x="945" y="399" text-anchor="middle">BLHeli S 20A</text>
+<text x="945" y="419" text-anchor="middle">マイコンは記載なし</text>
+<text x="1345" y="389" text-anchor="middle" font-weight="bold">モーター×4</text>
+<text x="1345" y="409" text-anchor="middle">2216 KV920</text>
+<text x="657.5" y="219" text-anchor="middle" font-size="13">GPS1</text>
+<text x="707.5" y="255" text-anchor="middle" font-size="13">TELEM1</text>
+<text x="1145" y="237" text-anchor="middle" font-size="13">シリアル</text>
+<text x="345" y="387" text-anchor="middle" font-size="13">MAVLink（電波）</text>
+<text x="953" y="325" text-anchor="start" font-size="13">FMU PWM OUT</text>
+<rect x="20" y="462" width="20" height="14" rx="3" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<text x="48" y="475">マイコン（基板の上）</text>
+<rect x="420" y="462" width="20" height="14" rx="3" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<text x="448" y="475">機体の部品</text>
+<rect x="820" y="462" width="20" height="14" rx="3" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<text x="848" y="475">地上</text>
+</g></svg>
