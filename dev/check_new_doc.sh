@@ -55,6 +55,27 @@ for name in sys.argv[1:]:
 print(f'リンク切れ: {bad}件')
 PY
 
+echo "== 用語集の英字の並び（「用語集」の見出しの下に「アルファベット順」と書いた表で、英字・数字で始まる行が、大文字と小文字を区別しない順か）"
+python3 -I - "$@" <<'PY'
+import pathlib, re, sys
+
+for name in sys.argv[1:]:
+    lines = pathlib.Path(name).read_text(encoding='utf-8').splitlines()
+    inside, alpha, terms = False, False, []
+    for n, line in enumerate(lines, 1):
+        if line.startswith('#'):
+            inside, alpha = '用語集' in line, False
+            continue
+        if inside and not line.startswith('|') and 'アルファベット順' in line:
+            alpha = True  # 出てきた順で並べる用語集もあるので、並べ方を書いた用語集だけを見る
+        m = re.match(r'\|\s*([^|]+?)\s*\|', line) if inside and alpha else None
+        if m and re.match(r'[A-Za-z0-9]', m.group(1)):
+            terms.append((n, m.group(1)))
+    for (n0, a), (n1, b) in zip(terms, terms[1:]):
+        if a.lower() > b.lower():
+            print(f'{name}:{n1}: 順が逆: 「{a}」の次に「{b}」')
+PY
+
 echo "== 外部のURL（--external のときは状態コードも。GitHubの blob は raw.githubusercontent.com の同じパスで確かめる）"
 URLS=$(grep -ohP 'https?://[^ )>|`）、。]+' "$@" | sort -u)
 for u in $URLS; do
