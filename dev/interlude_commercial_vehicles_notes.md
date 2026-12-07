@@ -62,7 +62,7 @@ SVGを本文に、同じ内容のmermaid版を `<details>` に置く（CLAUDE.md
 | Pixhawk 6X（FMUv6X） | FMU STM32H753、IO STM32F100、IMU 3つ・気圧計 2つ（版で組み合わせが違う） | `STM32H753II` | |
 | Pixhawk 4（FMUv5） | FMU STM32F765（M7 216MHz）、IO STM32F100（M3 24MHz）、ICM-20689・BMI055またはICM20602、MS5611 | `STM32F765II` | |
 | PX4 Vision Kit v1.5 | Pixhawk 6C（v1はPixhawk 4）、UP Core（Intel Atom x5-z8350・4GB・64GB eMMC）、Structure Core、PMW3901、ToF、ESC「BEHEli-S 20A」、M8N、PM07、テレメトリ ESP8266（Wi-Fi） | — | 付属のUSBの避ける仕組み（PX4-Avoidance）は保守を終えた（文書の警告） |
-| ModalAI Starling（PX4 Autonomy Developer Kit） | VOXL 2、VOXL 4-in-1 ESC V2、u-blox M10、915MHz ELRS受信機、Wi-Fiのドングル、2S | VOXL 2のREADME: PX4はQRB5165の上で、センサのDSP（SLPI）に飛行に要る部分（IMU・気圧計・磁気・GPS・ESC・電源のドライバと推定）、ARMのCPUにMAVLink・ログ | VOXL 2: QRB5165（8コア・3.091GHz・8GB・128GB） |
+| ModalAI Starling（PX4 Autonomy Developer Kit） | VOXL 2、VOXL 4-in-1 ESC V2、u-blox M10、915MHz ELRS受信機、Wi-Fiのドングル、2S | VOXL 2のREADME: PX4はQRB5165の上で、センサのDSP（SLPI）に飛行に要る部分（IMU・気圧計・磁気・GPS・ESC・電源の管理のドライバと、状態の推定〈state estimation〉。READMEの原文の範囲）、ARMのCPUにMAVLink・ログ | VOXL 2: QRB5165（8コア・3.091GHz・8GB・128GB） |
 | Amovlab F410 | Pixhawk 6C（FMU STM32H743・IO STM32F103・BMI055/ICM-42688-P・IST8310・MS5611）、MINI HOMER（Sub-1GHz）、PX4 v1.15.4を入れて出荷 | — | ESCの品名は文書に無い |
 | MindRacer 210・NanoMind 110 | MindRacer（STM32F427 168MHz）、BLHeli 30A（210） | `airmind/mindpx-v2`: `STM32F427V` | 販売の状況は要確認 |
 | Holybro Kopis 2 | Betaflightで出荷、基板はKakute F7（PX4の文書では販売終了） | `holybro/kakutef7`: `STM32F745VG` | 販売の状況は要確認 |
@@ -83,7 +83,7 @@ SVGを本文に、同じ内容のmermaid版を `<details>` に置く（CLAUDE.md
 - Bitcraze（原文）: Crazyflie 2.1 は販売終了（「replaced with Crazyflie 2.1+」）。2.1+ と 2.1 Brushless は販売中。どちらも STM32F405（M4 168MHz）＋ nRF51822（M0 32MHz、無線と電源の管理）、BMI088、BMP388、2.4GHz と BLE。Brushless は「4 x integrated 1-cell 5A ESCs running BLHeli_S/Bluejay」。2.1+ のモーターの駆動は記載なし。**PX4 v1.17 の基板の定義は `crazyflie21`（2.1）で、2.1+・Brushless が動くかは確かめていない**
 - Auterion Skynode X: 製品ページは「FMUv6x」と「flight controller, a mission computer and LTE」。製品シート（Q2 2026、PDF を読んだ）: PX4 は「Auterion Enterprise PX4 (on dedicated HW)」、ROS 2 は Docker のコンテナ、FMU は「Based on FMUv6x」「Cortex M7 Core」「Triple-redundant sensors」、ミッションコンピュータは「1.8 GHz ARM A53 Quadcore」・4GB・16GB eMMC、Wi-Fi・Bluetooth・4G/LTE。**マイコン・SoC の品番は無い**。PX4 v1.17 の文書（`px4_fmu-v5x`）は古い版の Skynode の記述と考えられる（両方を書く）
 - Holybro の文書（docs.holybro.com、原文）: X500 V2 の PX4 Development Kit は Pixhawk 6C、ESC「BLHeli S ESC 20A」、モーター 2216 KV920、M8N、「SiK Telemetry Radio V3 433/915MHz」、PM02 V3-12S、610g。PX4 Vision v1.5 の概要は、ESC「BEHEli-S 20A」、テレメトリ ESP8266、UP Core（Atom x5-z8350）。同じページの中で Pixhawk 4 と 6C が混ざる（v1.5 は 6C。違いの表のページに合わせる）
-- 読めなかったもの: freefly.com は、別のホスティングの会社の証明書を返した（ホスト名が合わない）。怪しい応答なので、以後アクセスせず、Freefly Astro は対象から外す。Yuneec の機体は、PX4 の文書に名前だけで中身の一次情報が無いので、表に載せず、本文で「メーカーが管理するPX4」の例として名前だけ触れる
+- 読めなかったもの: freefly.com は、証明書の確認が通らなかった（2026-12-06）ので、以後アクセスせず、Freefly Astro は対象から外す。Yuneec の機体は、PX4 の文書に名前だけで中身の一次情報が無いので、表に載せず、本文で「メーカーが管理するPX4」の例として名前だけ触れる
 - ModalAI を原文で確かめ直した（2026-12-07）: Mini 4-in-1 ESC（M0129・M0134）のマイコンは STM32F051K86（ESC の一覧の表と Mini の諸元のページが一致）。Starling 2 の諸元は「Autopilot: VOXL2」「ESC: ModalAI 4-in-1 Mini ESC」「Power Module: Integrated with ModalAI 4-in-1 Mini ESC」。VOXL 2 の IMU は ICM-42688-P が2つ（PX4 用は SLPI〈sDSP〉につながる）、気圧計は BMP388 と ICP-10100（センサの一覧のページ。機能の一覧のページは ICP-10100 だけ）。OS は Ubuntu 18.04（Linux 4.19）、「PX4 or Ardupilot on Sensors DSP」。**M0117（PX4 の文書の Starling の ESC）のマイコンは、一覧の表で STM32F051C6U6、諸元のページで STM32F051K86 と食い違う** → 教材には書かない
 - ESC のマイコン: Holybro の BLHeli S 20A の ESC のマイコンは公式の資料で確かめられない →「不明（公開されていない）」
 
@@ -91,6 +91,30 @@ SVGを本文に、同じ内容のmermaid版を `<details>` に置く（CLAUDE.md
 
 ### 6-3. 作ったものと、残り（2026-12-07、トークンの残りが少ないため中断）
 
-- 書いたもの（未コミット）: `docs/interlude_commercial_vehicles.md`（本文。確かめていない記述4か所は直した）、`docs/img/interlude_vehicles_x500.svg`（生成は Git管理外の `notes/gen_interlude_commercial_vehicles.py`。機械点検とmermaid版との照合は通過、目視は未確認）。
+- 書いたもの（`c77fc45` でコミット。未push）: `docs/interlude_commercial_vehicles.md`（本文。確かめていない記述4か所は直した）、`docs/img/interlude_vehicles_x500.svg`（生成は Git管理外の `notes/gen_interlude_commercial_vehicles.py`。機械点検とmermaid版との照合は通過、目視は未確認）。
 - 点検: `bash dev/check_new_doc.sh --external docs/interlude_commercial_vehicles.md` は、機密・英文・リンク切れなし、外部のURL 37件すべて200（2026-12-07）。
 - **残り**（順に）: (1) 文脈を持たない新しいサブエージェントによる下書きの静的なレビュー（事実は 6-1〜6-2 と照らす）と反映。(2) READMEの「読む順番」（間章「PX4・ROS 2・QGCをどこに置くか」の次。前提は、その間章の3節）と、学習計画（冒頭の注記・2節・3節・5節の一覧）への掲載。(3) `dev/pending_checks.md` に図の見た目の確認を足す。(4) QA表に、Claude判断（題名・対象の機体の選び方・Freefly Astro を外した理由・「記載なし」と「未確認」の分け方）の行を足す。(5) コミット（ユーザーの確認の後）、pushの前の点検（`bash dev/check_before_push.sh`）。
+
+### 6-4. 本文の主張の出どころ（2026-12-07、セッションのレビューの中3を受けて追記）
+
+6-1〜6-2節に書いていなかったが、本文を書くときに読んで確かめた事実。パスは `~/PX4-Autopilot`（タグ `v1.17.0`）の中。
+
+| 本文の主張 | 出どころ |
+|---|---|
+| Pixhawk 6C のIOのマイコンへのシリアルの口は `/dev/ttyS4` | `boards/px4/fmu-v6c/src/board_config.h` の `PX4IO_SERIAL_DEVICE` |
+| `px4io` は「Output driver communicating with the IO co-processor」 | `docs/en/modules/modules_driver.md` の px4io の節 |
+| Pixhawk 6C の16のPWMの出力は、IOから8・FMUから8 | `docs/en/flight_controller/pixhawk6c.md` |
+| X500 V2 は、キットの一覧の「currently available」の最初。モーターは FMU PWM Out の設定 | `docs/en/frames_multicopter/kits.md`、`holybro_x500v2_pixhawk6c.md`（Actuators の項） |
+| F410: 410mm、電池と送信機を含む、PX4・FMT・ArduPilot、光学フローと距離のモジュール（UART）、MINI HOMER（Sub-1GHz・1200m）、MAVSDK を元にした Pc-SDK、載せる場所と電源 | `docs/en/complete_vehicles_mc/amov_F410_drone.md` |
+| PX4 Vision: UP Core（最大1.92GHz）、FTDI の UART、UP Core の Wi-Fi 2.4GHz、USBメモリの Ubuntu 18.04・ROS Melodic・MAVROS・PX4-Avoidance、保守の終了と、それに頼らない開発には今も勧める（tip）、部品の一覧の PMW3901 | `docs/en/complete_vehicles_mc/px4_vision_kit.md` |
+| Starling: 約275g | `docs/en/complete_vehicles_mc/modalai_starling.md` |
+| VOXL 2: DSP と Arm の間は Qualcomm 独自の共有メモリ、Hexagon（DSP）のツールチェーンが別に要る | `boards/modalai/voxl2/README.md` |
+| Skynode: 映像・ネットワーク・携帯回線を1つに、アプリは安全な隔離の環境（sandbox）、ふつうのPX4では製品の設定が失われうる | `docs/en/companion_computer/auterion_skynode.md` |
+| Crazyflie: SRAM 192KB、Crazyradio PA、`cfbridge.py` | `docs/en/complete_vehicles_mc/crazyflie21.md` |
+| MindRacer 210（210mm・BLHeli 30A・「full PX4/MindPX stack」）、NanoMind 110（110mm） | `docs/en/complete_vehicles_mc/mindracer210.md`・`nanomind110.md` |
+| MindRacer: 10DOF、コンパニオンは中継の基板（interface board）のUSBへ | `docs/en/flight_controller/mindracer.md` |
+| mindpx-v2 の起動の設定は、MPU6000・MPU6500・LSM303D・L3GD20・MS5611 等を起動しようとする | `boards/airmind/mindpx-v2/init/rc.board_sensors` |
+| Kakute F7: RAM 320KB・フラッシュ1MB、ICM20689・BMP280、販売終了。起動の設定は MPU6000 を先に試し、だめなら ICM20689 | `docs/en/flight_controller/kakutef7.md`、`boards/holybro/kakutef7/init/rc.board_sensors` |
+| Kopis 2: Betaflight で出荷、PX4のブートローダを先に書き込む | `docs/en/complete_vehicles_mc/holybro_kopis2.md` |
+
+- 要約でしか得ていない Starling 2 の Wi-Fi の帯域（2.4/5GHz）とカメラの構成は、本文から消した（2026-12-07）。
