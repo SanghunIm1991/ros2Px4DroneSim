@@ -79,7 +79,7 @@ SVGを本文に、同じ内容のmermaid版を `<details>` に置く（CLAUDE.md
   - VOXL 4-in-1 ESC（M0117）: マイコン STM32F051C6U6、フライトコントローラとは UART（独自の `voxl_esc` のプロトコル）（`/modal-escs/`、要約）
   - VOXL 2: IMU は ICM-42688-P が2つ（PX4用とLinux側用）、気圧計 BMP388・ICP-10100（`/voxl2-onboard-sensors/`、要約）。OS は Ubuntu 18.04（Linux 4.19）、フライトコントローラは「PX4 or Ardupilot on Sensors DSP」（`/voxl2-feature-matrix/`、要約）
 
-- ModalAI Starling 2 の諸元（`/starling-2-datasheet/`、要約）: VOXL2、ESC「ModalAI 4-in-1 Mini ESC」、u-blox M10、受信機 915MHz ELRS か 2.4GHz Ghost Atto、Wi-Fi Alfa AWUS036EACS、電池 2S 18650。**PX4の文書の4-in-1 ESC V2（M0117）と品名が違う**（版の違いの可能性）。Mini ESC のマイコンは未確認 → 本文では、M0117 の STM32F051 を「PX4の文書の版のESC」の値として書き、Starling 2 の Mini ESC のマイコンは「不明」にする
+- ModalAI Starling 2 の諸元（`/starling-2-datasheet/`、要約）: VOXL2、ESC「ModalAI 4-in-1 Mini ESC」、u-blox M10、受信機 915MHz ELRS か 2.4GHz Ghost Atto、Wi-Fi Alfa AWUS036EACS、電池 2S 18650。**PX4の文書の4-in-1 ESC V2（M0117）と品名が違う**（版の違いの可能性）。Mini ESC のマイコンは未確認 → 本文では、M0117 の STM32F051 を「PX4の文書の版のESC」の値として書き、Starling 2 の Mini ESC のマイコンは「不明」にする（この方針は、下の「ModalAI を原文で確かめ直した」の項目で置き換えた。本文は STM32F051K86）
 - Bitcraze（原文）: Crazyflie 2.1 は販売終了（「replaced with Crazyflie 2.1+」）。2.1+ と 2.1 Brushless は販売中。どちらも STM32F405（M4 168MHz）＋ nRF51822（M0 32MHz、無線と電源の管理）、BMI088、BMP388、2.4GHz と BLE。Brushless は「4 x integrated 1-cell 5A ESCs running BLHeli_S/Bluejay」。2.1+ のモーターの駆動は記載なし。**PX4 v1.17 の基板の定義は `crazyflie21`（2.1）で、2.1+・Brushless が動くかは確かめていない**
 - Auterion Skynode X: 製品ページは「FMUv6x」と「flight controller, a mission computer and LTE」。製品シート（Q2 2026、PDF を読んだ）: PX4 は「Auterion Enterprise PX4 (on dedicated HW)」、ROS 2 は Docker のコンテナ、FMU は「Based on FMUv6x」「Cortex M7 Core」「Triple-redundant sensors」、ミッションコンピュータは「1.8 GHz ARM A53 Quadcore」・4GB・16GB eMMC、Wi-Fi・Bluetooth・4G/LTE。**マイコン・SoC の品番は無い**。PX4 v1.17 の文書（`px4_fmu-v5x`）は古い版の Skynode の記述と考えられる（両方を書く）
 - Holybro の文書（docs.holybro.com、原文）: X500 V2 の PX4 Development Kit は Pixhawk 6C、ESC「BLHeli S ESC 20A」、モーター 2216 KV920、M8N、「SiK Telemetry Radio V3 433/915MHz」、PM02 V3-12S、610g。PX4 Vision v1.5 の概要は、ESC「BEHEli-S 20A」、テレメトリ ESP8266、UP Core（Atom x5-z8350）。同じページの中で Pixhawk 4 と 6C が混ざる（v1.5 は 6C。違いの表のページに合わせる）
@@ -94,6 +94,7 @@ SVGを本文に、同じ内容のmermaid版を `<details>` に置く（CLAUDE.md
 - 書いたもの（`c77fc45` でコミット。未push）: `docs/interlude_commercial_vehicles.md`（本文。確かめていない記述4か所は直した）、`docs/img/interlude_vehicles_x500.svg`（生成は Git管理外の `notes/gen_interlude_commercial_vehicles.py`。機械点検とmermaid版との照合は通過、目視は未確認）。
 - 点検: `bash dev/check_new_doc.sh --external docs/interlude_commercial_vehicles.md` は、機密・英文・リンク切れなし、外部のURL 37件すべて200（2026-12-07）。
 - **残り**（順に）: (1) 文脈を持たない新しいサブエージェントによる下書きの静的なレビュー（事実は 6-1〜6-2 と照らす）と反映。(2) READMEの「読む順番」（間章「PX4・ROS 2・QGCをどこに置くか」の次。前提は、その間章の3節）と、学習計画（冒頭の注記・2節・3節・5節の一覧）への掲載。(3) `dev/pending_checks.md` に図の見た目の確認を足す。(4) QA表に、Claude判断（題名・対象の機体の選び方・Freefly Astro を外した理由・「記載なし」と「未確認」の分け方）の行を足す。(5) コミット（ユーザーの確認の後）、pushの前の点検（`bash dev/check_before_push.sh`）。
+- 進み（2026-12-07、次のセッション）: (1)〜(4)は済んだ（6-5節）。残りは(5)。
 
 ### 6-4. 本文の主張の出どころ（2026-12-07、セッションのレビューの中3を受けて追記）
 
@@ -116,5 +117,22 @@ SVGを本文に、同じ内容のmermaid版を `<details>` に置く（CLAUDE.md
 | mindpx-v2 の起動の設定は、MPU6000・MPU6500・LSM303D・L3GD20・MS5611 等を起動しようとする | `boards/airmind/mindpx-v2/init/rc.board_sensors` |
 | Kakute F7: RAM 320KB・フラッシュ1MB、ICM20689・BMP280、販売終了。起動の設定は MPU6000 を先に試し、だめなら ICM20689 | `docs/en/flight_controller/kakutef7.md`、`boards/holybro/kakutef7/init/rc.board_sensors` |
 | Kopis 2: Betaflight で出荷、PX4のブートローダを先に書き込む | `docs/en/complete_vehicles_mc/holybro_kopis2.md` |
+| X500 V2: ホイールベース 500mm、送信機と受信機は別売り（「Other Optional Items (Sold Separately)」に RadioMaster の送信機・受信機）。GPS は GPS1 の口 | Holybro の文書の X500v2 のページ（2026-12-07、原文）、PX4 の `holybro_x500v2_pixhawk6c.md`（「The GPS to GPS1」） |
+| F410: カメラ | `amov_F410_drone.md` の1行目（「camera and other devices」） |
+| PX4 Vision: 前向きの深度カメラ、PX4 を設定済みで届く | `px4_vision_kit.md`（「forward-facing camera」「pre-calibrated (e.g. with firmware ...)」） |
+| Starling: Wi-Fi のドングル・915MHz ELRS・u-blox M10、すぐに飛ばせる形 | `modalai_starling.md` の諸元の表と部品の表、3行目・9行目 |
+| VOXL 2 の PX4 は、ESC と UART でやり取りする（PWM ではない） | `boards/modalai/voxl2/target/voxl-px4-start`（`qshell voxl_esc start`）、`src/drivers/actuators/voxl_esc/voxl_esc.cpp`（UART の口を開く）と `qc_esc_packet.*` |
+| Crazyflie 2.1+: 「ideal for education, research and swarming」 | Bitcraze の 2.1+ のページ（2026-12-07、原文）。「indoor」の語は無い |
+| NanoMind 110: 室内用 | `nanomind110.md`（「indoor flight/racing」） |
+| Skynode: 「enterprise-hardened version of PX4」、ミッションコンピュータ | `auterion_skynode.md` の3行目・7行目 |
 
 - 要約でしか得ていない Starling 2 の Wi-Fi の帯域（2.4/5GHz）とカメラの構成は、本文から消した（2026-12-07）。
+
+### 6-5. 下書きのレビュー（2026-12-07。残りの(1)）
+
+- 文脈を持たない新しいサブエージェントの静的なレビュー: 高1・中9・低10。リンクは問題なし。
+- ユーザーの判断（QA表の2026-12-07の行）: H1 は MindRacer・NanoMind を完成機に数え直す、M1・M2 は確かめ直して、だめなら弱める、M3 は「記載なし」にそろえる、M6 は凡例を言い換える。M7（RTF）は略語を使わない案を Claude が選んだ。
+- 確かめ直し: ModalAI の3ページ（Starling 2 の諸元・Mini ESC の諸元・ESC の一覧）は、前のセッションでは原文を読めた（6-2節の最後の項目）が、今回は web-fetch で要約にしか置き換わらず、原文を読めなかった。そのため、ESC と UART の件は PX4 のソースで裏づけ、受信機・GPS・Wi-Fi は PX4 の文書の Starling の諸元を出典にし、Ghost Atto は本文から消した。ほかは 6-4 の表に足した。
+- L3（Starling 2 の販売の状況）は、今の書き方（確かめていない）のままにした。ほかの低の指摘は反映した。
+- 図: センサの箱に IST8310、GPS の「磁気センサ付き」を消す、凡例を「基板（Pixhawk 6C）の上」「基板の外の部品」にしセンサの箱を青に、代替テキストから周波数を消した。生成スクリプトの機械点検・mermaid 版との照合・代替テキストの一致は通過。目視は未確認。
+- 点検: `bash dev/check_new_doc.sh docs/interlude_commercial_vehicles.md` は問題なし。足した出典のURL 2つは200。

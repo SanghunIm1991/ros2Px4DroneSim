@@ -157,3 +157,11 @@
 | 節 | 確かめること | 今の記述（想定） |
 |---|---|---|
 | 3節・5-1節 | 図（`docs/img/interlude_arch_patterns.svg`・`docs/img/interlude_arch_layers.svg`）とmermaid版の見た目 | 機械点検（はみ出し・重なり・線の交差・mermaid版との文字の照合）は通った。目視は未確認 |
+
+## 間章（[`docs/interlude_commercial_vehicles.md`](../docs/interlude_commercial_vehicles.md)）
+
+2026-12-07に作成。読み物で、コマンドは無い。事実は一次情報で確かめた（[`dev/interlude_commercial_vehicles_notes.md`](interlude_commercial_vehicles_notes.md) の6節）。残りは図の見た目だけ。
+
+| 節 | 確かめること | 今の記述（想定） |
+|---|---|---|
+| 2-3節 | 図（`docs/img/interlude_vehicles_x500.svg`）とmermaid版の見た目（凡例の2色と、基板の中のセンサの箱が青であること） | 機械点検（はみ出し・重なり・mermaid版との文字の照合・代替テキストの一致）は通った。目視は未確認 |
