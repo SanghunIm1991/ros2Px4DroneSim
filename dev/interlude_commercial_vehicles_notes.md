@@ -91,10 +91,10 @@ SVGを本文に、同じ内容のmermaid版を `<details>` に置く（CLAUDE.md
 
 ### 6-3. 作ったものと、残り（2026-12-07、トークンの残りが少ないため中断）
 
-- 書いたもの（`c77fc45` でコミット。未push）: `docs/interlude_commercial_vehicles.md`（本文。確かめていない記述4か所は直した）、`docs/img/interlude_vehicles_x500.svg`（生成は Git管理外の `notes/gen_interlude_commercial_vehicles.py`。機械点検とmermaid版との照合は通過、目視は未確認）。
+- 書いたもの（`c77fc45` でコミット。`b5ea4e9` まで push 済み〈2026-12-08、52回目の点検〉）: `docs/interlude_commercial_vehicles.md`（本文。確かめていない記述4か所は直した）、`docs/img/interlude_vehicles_x500.svg`（生成は Git管理外の `notes/gen_interlude_commercial_vehicles.py`。機械点検とmermaid版との照合は通過、目視は未確認）。
 - 点検: `bash dev/check_new_doc.sh --external docs/interlude_commercial_vehicles.md` は、機密・英文・リンク切れなし、外部のURL 37件すべて200（2026-12-07）。
 - **残り**（順に）: (1) 文脈を持たない新しいサブエージェントによる下書きの静的なレビュー（事実は 6-1〜6-2 と照らす）と反映。(2) READMEの「読む順番」（間章「PX4・ROS 2・QGCをどこに置くか」の次。前提は、その間章の3節）と、学習計画（冒頭の注記・2節・3節・5節の一覧）への掲載。(3) `dev/pending_checks.md` に図の見た目の確認を足す。(4) QA表に、Claude判断（題名・対象の機体の選び方・Freefly Astro を外した理由・「記載なし」と「未確認」の分け方）の行を足す。(5) コミット（ユーザーの確認の後）、pushの前の点検（`bash dev/check_before_push.sh`）。
-- 進み（2026-12-07、次のセッション）: (1)〜(4)は済んだ（6-5節）。残りは(5)。
+- 進み（2026-12-07、次のセッション）: (1)〜(4)は済んだ（6-5節）。(5)も済んだ（2026-12-08、52回目の点検をして `b5ea4e9` まで push）。
 
 ### 6-4. 本文の主張の出どころ（2026-12-07、セッションのレビューの中3を受けて追記）
 

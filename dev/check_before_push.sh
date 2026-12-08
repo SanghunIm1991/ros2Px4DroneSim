@@ -1,10 +1,12 @@
 #!/bin/bash
 # pushの前の機械点検（dev/public_release_review.md の1-2・2-2・3-2節）。
-# 読み取りだけで、ファイルを変えず、外部へ通信しない。リポジトリの最上位で実行する。
-# 使い方: bash dev/check_before_push.sh
+# 読み取りだけで、ファイルを変えない。外部へは、--external を付けたときだけ、新しい外部のURLの状態を問い合わせる。
+# リポジトリの最上位で実行する。使い方: bash dev/check_before_push.sh [--external]
 # 各見出しの下に何も表示されなければ問題ない（見方は点検の文書の各節）。
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
+EXTERNAL=0
+if [ "${1:-}" = "--external" ]; then EXTERNAL=1; fi
 
 EXCL='users\.noreply\.github\.com|noreply@anthropic\.com|@example\.(com|org)|git@github\.com'
 MAIL='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
@@ -67,8 +69,12 @@ for md in [pathlib.Path('README.md'), pathlib.Path('CLAUDE.md'), *sorted(pathlib
 print(f'リンク切れ: {bad}件')
 PY
 
-echo "== 3-2 新しい外部のURL（未pushの追加行。実在を確かめる。GitHubの blob は raw.githubusercontent.com の同じパスで）"
-added | grep -oP 'https?://[^ )>|`）、。]+' | sort -u
+echo "== 3-2 新しい外部のURL（未pushの追加行。実在を確かめる。--external のときは状態コードも。GitHubの blob は raw.githubusercontent.com の同じパスで）"
+for u in $(added | grep -oP 'https?://[^ )>|`）、。"]+' | sort -u); do
+    if [ "$EXTERNAL" -eq 0 ]; then echo "$u"; continue; fi
+    r=$(echo "$u" | sed -E 's#^https://github\.com/([^/]+)/([^/]+)/blob/#https://raw.githubusercontent.com/\1/\2/#')
+    echo "$(curl -s -o /dev/null -w '%{http_code}' -I -L --max-time 20 "$r") $u"
+done
 
 echo "== 3-4 読む順番と書き方（今の版。表示があれば直す。見方は点検の文書の3-2節）"
 python3 -I - <<'PY'
@@ -108,3 +114,6 @@ for md in docs:
         for w in re.findall(r'次の行の|前の行の|1つ上の(?:行|間章|章)|1つ下の(?:行|間章|章)|表の(?:上|下)の(?:行|間章|章)', line):
             print(f'位置で指す語「{w}」: {md}:{n}')
 PY
+
+echo "== 4節の記録に書く目視（点検の文書の1-3・2-3・3-3節。項目ごとに、見たことと根拠を記録に書く）"
+awk '/^### [123]-3\. 目視点検/ {show=1; print; next} /^#/ {show=0} show && /^- / {print}' dev/public_release_review.md
