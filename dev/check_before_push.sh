@@ -1,12 +1,19 @@
 #!/bin/bash
 # pushの前の機械点検（dev/public_release_review.md の1-2・2-2・3-2節）。
-# 読み取りだけで、ファイルを変えない。外部へは、--external を付けたときだけ、新しい外部のURLの状態を問い合わせる。
+# 追跡しているファイルは変えない。出力は、レビューに渡せるように .git/check_before_push/<HEADの短いハッシュ>[_external].txt にも保存する
+# （同じコミットで実行し直すと上書きする。.git の中なのでコミットには入らない）。外部へは、--external を付けたときだけ、新しい外部のURLの状態を問い合わせる。
 # リポジトリの最上位で実行する。使い方: bash dev/check_before_push.sh [--external]
 # 各見出しの下に何も表示されなければ問題ない（見方は点検の文書の各節）。
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 1
 EXTERNAL=0
 if [ "${1:-}" = "--external" ]; then EXTERNAL=1; fi
+OUTDIR="$(git rev-parse --git-dir)/check_before_push"
+mkdir -p "$OUTDIR" || exit 1
+OUT="$OUTDIR/$(git rev-parse --short HEAD)$([ "$EXTERNAL" = 1 ] && echo _external).txt"
+exec > >(tee "$OUT") 2>&1
+TEE_PID=$!
+echo "== 実行: $(date '+%Y-%m-%d %H:%M:%S')、HEAD $(git rev-parse --short HEAD)、出力の保存先 $OUT"
 
 EXCL='users\.noreply\.github\.com|noreply@anthropic\.com|@example\.(com|org)|git@github\.com'
 MAIL='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
@@ -93,6 +100,12 @@ for md in sorted(order):
                 p = (md.parent / t).resolve()
                 if p.parent == pathlib.Path('docs').resolve() and p not in order:
                     print(f'前提が表に無い: {md.relative_to(pathlib.Path.cwd())}:{n}: {t}')
+# 0節のある読む順番の章に「**完了条件**」の行があるか（学習計画の3節と照らし合わせる元。2026-12-16）
+for md in sorted(order):
+    text = md.read_text(encoding='utf-8')
+    m = re.search(r'^## 0\..*?(?=^## )', text, re.M | re.S)
+    if m and not re.search(r'^\*\*完了条件\*\*', m.group(0), re.M):
+        print(f'0節に完了条件の行が無い: {md.relative_to(pathlib.Path.cwd())}')
 for md in docs:
     lines = md.read_text(encoding='utf-8').splitlines()
     fence = None
@@ -117,3 +130,7 @@ PY
 
 echo "== 4節の記録に書く目視（点検の文書の1-3・2-3・3-3節。項目ごとに、見たことと根拠を記録に書く）"
 awk '/^### [123]-3\. 目視点検/ {show=1; print; next} /^#/ {show=0} show && /^- / {print}' dev/public_release_review.md
+
+# 保存の tee が書き終えるのを待つ
+exec >&- 2>&-
+wait "$TEE_PID"
