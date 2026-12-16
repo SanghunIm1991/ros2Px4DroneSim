@@ -410,7 +410,7 @@ QGCの **Application Settings** の **Fly View** のタブの **Virtual joystick
 
 ## 次へ
 
-発展編A-4（自作のノードで、オフボード制御から地形に沿って飛ばす）へ進む（予定。[手順書](advanced_a4_offboard_terrain.md)は未作成）。オフボード制御では `MPC_ALT_MODE` は使われないので（発展編A-1の6節）、この手順書で変えた2つのパラメータは、既定に戻しておく（8節）。学習計画（[`docs/learning_plan.md`](learning_plan.md)）の発展編Aの節に、全体の位置づけがある。
+[発展編A-4](advanced_a4_offboard_terrain.md)（自作のノードで、オフボード制御から地形に沿って飛ばす）へ進む。オフボード制御では `MPC_ALT_MODE` は使われないので（発展編A-1の6節）、この手順書で変えた2つのパラメータは、既定に戻しておく（8節）。学習計画（[`docs/learning_plan.md`](learning_plan.md)）の発展編Aの節に、全体の位置づけがある。
 
 ## 出典
 

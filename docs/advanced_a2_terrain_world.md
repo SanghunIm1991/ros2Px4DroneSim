@@ -382,7 +382,7 @@ T5の `ros2 topic echo` を Ctrl+C で止める。T2のQGCのウィンドウを�
 
 ## 次へ
 
-発展編A-3（PX4に組み込みの地形追従を、Position modeで試す）へ進む（予定。手順書は未作成）。学習計画（[`docs/learning_plan.md`](learning_plan.md)）の発展編Aの節に、全体の位置づけがある。
+[発展編A-3](advanced_a3_builtin_terrain.md)（PX4に組み込みの地形追従を、Position modeで試す）へ進む。学習計画（[`docs/learning_plan.md`](learning_plan.md)）の発展編Aの節に、全体の位置づけがある。
 
 ## 出典
 
