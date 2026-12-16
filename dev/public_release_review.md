@@ -42,7 +42,7 @@
 
 ### 1-3. 目視点検
 
-- [`CLAUDE.md`](../CLAUDE.md)・[`dev/handoff_from_parent.md`](handoff_from_parent.md) に、PCの利用状況やスペックの制約、PCの扱いへの注意の言及が、公開してよい書き方で残っているか。
+- [`CLAUDE.md`](../CLAUDE.md)・[`dev/handoff_from_parent.md`](handoff_from_parent.md)・[`dev/handoff_history.md`](handoff_history.md) に、PCの利用状況やスペックの制約、PCの扱いへの注意の言及が、公開してよい書き方で残っているか。
 - `docs/`・`dev/` の実測のPCの値（RAM・ディスク容量・PX4のビルドの時間など）が、公開してよい範囲か。
 - [`dev/qa_log.md`](qa_log.md) に新しく足した行に、アカウント名・実メール・PC固有の情報・個人の練習環境の状態（`notes/` に書くべき内容）が入っていないか。
 - 前回の実施以降に足した画像があれば、1枚ずつ開いて写り込みを確かめる。
