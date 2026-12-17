@@ -178,7 +178,7 @@ PX4の安定版の文書（PX4-Autopilotのリポジトリの `release/1.17` の
 - **機体は東を向いて出現する**（2026-12-16）: 出現の向き（Gazeboのyaw 0）はGazeboのX（東）なので、PX4の機首は東（NEDのy）。Position modeの「前」の入力は東へ進む。
 - **MAVLinkの手動の入力（`MANUAL_CONTROL`）は、別のスレッドから送り続ける**（2026-12-16）: 送るのが途切れると（例: `px4-listener` を待つ間）、PX4は入力を失ったとみなしてフェイルセーフ（Hold）に入る。既定で0.5秒（`COM_RC_LOSS_T`。v1.17.0の `commander_params.c` で確かめた）。
 - **`MPC_ALT_MODE` 1（地形追従）は、`MPC_POS_MODE` 0のときだけ効く**（2026-12-16、画面なしの起動で確かめた）: 既定の `MPC_POS_MODE` 4では、Position modeのタスクが高さの目標値を滑らかな軌道の値で上書きする（`FlightTaskManualAltitudeSmoothVel::_setOutputState()`。ソースからの推定）。0・2は水平に動く間は高度を基準にする。
-- **自作のノードのとぎれで、Offboardの合図が切れる**（2026-12-17、発展編A-4の確かめ）: 画面なしの起動で、ノードのログが数秒とぎれることが繰り返しあり、そのうち1回は、PX4がOffboardの合図を失ったとみなして（`COM_OF_LOSS_T` 既定1秒）、送信機が無いので `NAV_RCL_ACT` 2のRTLに移った（`failsafe.cpp` の665〜678行）。とぎれの原因は未確認。最後まで飛ばして値を取る確かめでは、使い捨ての作業フォルダで `COM_OF_LOSS_T` を広げ、その旨を記録と本文の出どころに書く。ログの「battery warning (fast)」は、電池ではなくフェイルセーフの共通の音（`commander_helper.cpp` の `tune_failsafe`）。
+- **自作のノードのとぎれで、Offboardの合図が切れる**（2026-12-17、発展編A-4の確かめ）: 画面なしの起動で、ノードのログがとぎれることが繰り返しあり、そのうち1回は、PX4がRTLに移った。PX4がOffboardの合図を失ったとみなし（`COM_OF_LOSS_T` 既定1秒）、送信機が無いので `NAV_RCL_ACT` 2のRTLに移ったと考えられる（ノードのログのとぎれと、PX4のソース `failsafe.cpp` の665〜678行からの見立て）。とぎれの原因は未確認。最後まで飛ばして値を取る確かめでは、使い捨ての作業フォルダで `COM_OF_LOSS_T` を広げ、その旨を記録と本文の出どころに書く。ログの「battery warning (fast)」は、電池ではなくフェイルセーフの共通の音（`commander_helper.cpp` の `tune_failsafe`）。
 
 ## 6. 親プロジェクトで得た知見（引き継ぐもの）
 
