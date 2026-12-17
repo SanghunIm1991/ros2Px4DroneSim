@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 468" width="1190" height="468" font-family="'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif" font-size="14" role="img" aria-label="距離センサの値をEKF2が使い（EKF2_RNG_CTRLが0なら使わない）、高さの推定（経路1）と、地表の推定から作るdist_bottomになり、dist_bottomがPosition modeの高さのタスク（MPC_ALT_MODE 1、経路2）と、ROS 2の自作のノードに渡ることを示す図">
+<title>距離センサの値をEKF2が使い（EKF2_RNG_CTRLが0なら使わない）、高さの推定（経路1）と、地表の推定から作るdist_bottomになり、dist_bottomがPosition modeの高さのタスク（MPC_ALT_MODE 1、経路2）と、ROS 2の自作のノードに渡ることを示す図</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="1190" height="468" fill="#ffffff"/>
+<g fill="#1a1a1a">
+<path d="M250,70 L480,70" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M710,70 L940,70" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M595,120 L595,184" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M710,234 L940,234" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M595,284 L595,348" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="20" width="230" height="100" rx="8" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<rect x="480" y="20" width="230" height="100" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="940" y="20" width="230" height="100" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="480" y="184" width="230" height="100" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="940" y="184" width="230" height="100" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="480" y="348" width="230" height="100" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="135" y="54" text-anchor="middle" font-weight="bold">下向きの距離センサ</text>
+<text x="135" y="74" text-anchor="middle">Gazeboの模型の中</text>
+<text x="135" y="94" text-anchor="middle">真下までの距離を測る</text>
+<text x="595" y="44" text-anchor="middle" font-weight="bold">EKF2（位置の推定）</text>
+<text x="595" y="64" text-anchor="middle">地表の推定（設定1・2で）</text>
+<text x="595" y="84" text-anchor="middle">高さの推定の材料</text>
+<text x="595" y="104" text-anchor="middle">（設定1は条件付き・2は常に）</text>
+<text x="1055" y="64" text-anchor="middle" font-weight="bold">z</text>
+<text x="1055" y="84" text-anchor="middle">原点からの高さの推定</text>
+<text x="595" y="218" text-anchor="middle" font-weight="bold">dist_bottom</text>
+<text x="595" y="238" text-anchor="middle">地表までの距離</text>
+<text x="595" y="258" text-anchor="middle">dist_bottom_valid</text>
+<text x="1055" y="208" text-anchor="middle" font-weight="bold">Position modeの</text>
+<text x="1055" y="228" text-anchor="middle">高さのタスク</text>
+<text x="1055" y="248" text-anchor="middle">MPC_ALT_MODE 1:</text>
+<text x="1055" y="268" text-anchor="middle">地表から高さを保つ</text>
+<text x="595" y="382" text-anchor="middle" font-weight="bold">自作のノード（Offboard）</text>
+<text x="595" y="402" text-anchor="middle">MPC_ALT_MODE は</text>
+<text x="595" y="422" text-anchor="middle">使われない</text>
+<text x="365" y="62" text-anchor="middle" font-size="13">EKF2_RNG_CTRL</text>
+<text x="365" y="92" text-anchor="middle" font-size="13">0なら使わない</text>
+<text x="825" y="62" text-anchor="middle" font-size="13">経路1: 高さの推定</text>
+<text x="605" y="157" text-anchor="start" font-size="13">地表の推定から</text>
+<text x="825" y="226" text-anchor="middle" font-size="13">経路2: 高さの目標の基準</text>
+<text x="605" y="314" text-anchor="start" font-size="13">ROS 2で受け取る</text>
+<text x="605" y="332" text-anchor="start" font-size="13">発展編A-4</text>
+<rect x="20" y="360" width="20" height="14" rx="3" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<text x="48" y="373">Gazebo</text>
+<rect x="20" y="385" width="20" height="14" rx="3" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<text x="48" y="398">PX4</text>
+<rect x="20" y="410" width="20" height="14" rx="3" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="48" y="423">ROS 2のノード</text>
+</g></svg>

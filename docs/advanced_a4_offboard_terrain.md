@@ -42,6 +42,23 @@
 | PX4 → ノード | `/fmu/out/vehicle_local_position_v1` | [`px4_msgs/msg/VehicleLocalPosition`](https://github.com/PX4/px4_msgs/blob/release/1.17/msg/VehicleLocalPosition.msg) | 今の位置（NED）と、地表までの距離（`dist_bottom`・`dist_bottom_valid`） |
 | PX4 → ノード | `/fmu/out/vehicle_status_v1` | [`px4_msgs/msg/VehicleStatus`](https://github.com/PX4/px4_msgs/blob/release/1.17/msg/VehicleStatus.msg) | 今の飛行モードとアームの状態 |
 
+![自作のノードが0.1秒ごとに目標の位置をPX4の位置の制御へ送り、機体が動き、下向きの距離センサなどの値からPX4のEKF2が位置と地表までの距離を推定し、それをノードが受け取って次の目標を決める、という輪を示す図](img/advanced_a4_loop.svg)
+
+<details>
+<summary>同じ図（mermaid版）</summary>
+
+```mermaid
+flowchart TB
+    N["自作のノード<br/>高さの目標を式で決める<br/>0.1秒ごと"] -->|"/fmu/in/trajectory_setpoint<br/>目標の位置（NED）"| C["PX4の位置の制御<br/>目標の位置へ動かす"]
+    C -->|"モータの指令"| G["機体（Gazebo）<br/>地形の上を飛ぶ<br/>下向きの距離センサ"]
+    G -->|"センサの値<br/>距離センサ・IMU等"| E["PX4のEKF2<br/>位置と地表までの<br/>距離を推定する"]
+    E -->|"/fmu/out/vehicle_local_position_v1<br/>位置・dist_bottom（_valid）"| N
+```
+
+</details>
+
+図の輪は、ノードが目標の位置を送り、PX4が機体を動かし、PX4のEKF2が推定した位置と `dist_bottom` をノードが受け取って、次の目標を決める、という流れである。2節で決める高さの目標は、この輪の中の、ノードの箱の中身にあたる。
+
 ノードは、フェーズ3と同じく0.1秒ごとに、次の順で進む。
 
 | 段階 | 何をするか | 次へ進む条件 |
@@ -97,6 +114,24 @@ z_目標 = z_今 + （dist_bottom − TARGET_AGL を、−MAX_STEP 〜 +MAX_STEP
 東の目標も、同じ考え方で、機体の今の東の位置より `MAX_LEAD`（2.0 m）以上は先へ出さない。上り坂で機体が遅れても、目標だけが先へ進んでいくことはない。
 
 `dist_bottom_valid` が偽のとき、`dist_bottom` は使ってはならない（発展編A-2の4-3節）。このときは、高さの目標も東の目標も前の周期の値のまま保ち、機体をその場で止める。高さを保ったまま東へ進むと、斜面に近づいても気づけないためである。
+
+![上り坂で、原点から5 m（z = −5）の機体の真下の地表までが3 mのとき、差−2をMAX_STEPで−1に収めて、高さの目標をz = −6（式のままなら−7）にし、高さの目標はz_今±1 m、東の目標は今の位置の2 m先までに収めることを示す図](img/advanced_a4_formula.svg)
+
+<details>
+<summary>同じ図（mermaid版）</summary>
+
+```mermaid
+flowchart TB
+    A["dist_bottom = 3<br/>（dist_bottom_valid が真）"] --> C["差 = dist_bottom − TARGET_AGL<br/>3 − 5 = −2<br/>（式のままなら z_目標 = −7）"]
+    C --> D["−MAX_STEP〜+MAX_STEP に収める<br/>−2 → −1"]
+    D --> E["z_目標 = z_今 + 収めた差<br/>−5 + (−1) = −6（上がる）"]
+    B["z_今 = −5"] --> E
+    F["東の目標 = 前の東の目標 + SPEED × PERIOD<br/>ただし、今の東の位置 + MAX_LEAD まで"]
+```
+
+</details>
+
+図は、機体が上り坂にいて、真下の地表が近い（`dist_bottom` が3 m）場合の例である。式のままの目標（−7）は機体から2 m上にあるが、`MAX_STEP` で収めると1 m上（−6）になる。東の目標も、機体の今の東の位置から `MAX_LEAD` より先へは出さない。
 
 ### 2-3. 東へ進む速さ
 
@@ -575,3 +610,4 @@ ros2 run drone_offboard terrain_follow
   - `MPC_ALT_MODE`・`MPC_POS_MODE`（2-4節・5-2節）: [`src/modules/mc_pos_control/multicopter_altitude_mode_params.c`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mc_pos_control/multicopter_altitude_mode_params.c)・[`src/modules/mc_pos_control/multicopter_position_mode_params.c`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mc_pos_control/multicopter_position_mode_params.c)
 - サンプルのコードは、この教材で書いたもの（Apache License 2.0）。2-3節の地形の傾きの値は、発展編A-2の2-3節の `height` の式を数値微分して、この教材で計算したもの。
 - 完了条件の目安（4〜6 m）の元にした範囲（4.1〜5.9 m）は、発展編A-3の予備の実験（この教材の使い捨ての環境。画面なしのPX4 v1.17.0。QGCなし、MAVLinkの手動の入力）で確かめたもので、このページのノードで確かめたものではない。このページのノードの `dist_bottom` の範囲（4.2〜5.8 m。`SPEED` 0.75）は、使い捨ての環境（画面なしのPX4 v1.17.0。QGCなし。`COM_OF_LOSS_T` を5秒）で、1回飛ばして確かめた。`SPEED` 1.5の結果（2.6〜7.2 m）も、同じ環境（`COM_OF_LOSS_T` は既定）で、1回飛ばして確かめた。
+- 図（`img/advanced_a4_formula.svg`・`img/advanced_a4_loop.svg`）は、この教材で作ったもの。

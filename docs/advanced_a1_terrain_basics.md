@@ -41,6 +41,25 @@
 | 原点からの高さ | 地球の座標の原点（フェーズ0の8節の座標の原点） | 地表からの高さと同じ | 山の分だけ、地表からの高さと食い違う |
 | 地表からの高さ | 今、機体の真下にある地表 | 原点からの高さと同じ | 山を越えるとき、原点からの高さが上がっても、地表からの高さは同じまま |
 
+![東西の断面で、東15 mまで平ら、東40 mに高さ8 mの山、東75 mに深さ4 mの谷がある地形の上を、原点から5 mを保つと東約34 mで斜面に当たり、地表から5 mを保つと地形に沿って山を越え、山の頂上では原点からの高さ13 m・dist_bottom 5 mになることを示す図](img/advanced_a1_profile.svg)
+
+<details>
+<summary>同じ図（mermaid版）</summary>
+
+mermaid版では凡例と矢印を描けないため、下の線が地表、上の線が地表から5 mを保つ線である。原点から5 mを保つ線は省いた。
+
+```mermaid
+xychart-beta
+    x-axis "東への距離（m）" [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]
+    y-axis "高さ（m）" -5 --> 15
+    line [0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 1.7, 5.4, 8.0, 5.4, 1.7, 0.2, -0.1, -0.8, -2.7, -4.0, -2.7, -0.8, -0.1, 0.0]
+    line [5.0, 5.0, 5.0, 5.0, 5.0, 5.2, 6.7, 10.4, 13.0, 10.4, 6.7, 5.2, 4.9, 4.2, 2.3, 1.0, 2.3, 4.2, 4.9, 5.0]
+```
+
+</details>
+
+図は、東西の断面である。茶色の線が地表、青い線が地表から5 mを保つ線、赤い破線が原点から5 mを保つ線で、赤い破線は東約34 mで斜面に当たる。山の頂上では、青い線は原点から13 mの高さ（NEDで `z = −13`）にあり、そこでも地表までの距離 `dist_bottom` は5 mである（`z` は次の段落で、`dist_bottom` は3-2節で説明する）。
+
 PX4が持つ位置のうち、`z`（NEDでは下が正。フェーズ0の8節）は、原点を基準にした高さ（符号は反対）を表す。山を越える間、地表からの高さを一定に保つには、原点からの高さを山の形に合わせて上下させなければならない。そのためには、「地表が今どこにあるか」を知る手段が要る。次の節では、その手段を見る。
 
 なお、原点からの高さは、センサの誤差で少しずつ漂うことがある（4節の `MPC_ALT_MODE` の0の説明）。地表が平らなときに「原点からの高さ」と「地表からの高さ」が同じだと言えるのは、誤差を無視したときの話である。
@@ -70,7 +89,7 @@ ROS 2では、この `VehicleLocalPosition` を、フェーズ2の4-2節で見�
 
 ### 3-3. `EKF2_RNG_CTRL`: 高さの推定に使うか
 
-もう1つ、紛らわしい設定が `EKF2_RNG_CTRL` である。これは、距離センサの値を、**位置の高さの推定そのもの**に使うかどうかを決める。0は使わない。1は条件付きで、低速・低高度のときだけ使う（離着陸の場面を想定している）。2は常に使う。既定は1である。
+もう1つ、紛らわしい設定が `EKF2_RNG_CTRL` である。これは、距離センサの値を、**位置の高さの推定そのもの**に使うかどうかを決める。0は使わない。1は条件付きで、低速・低高度のときだけ使う（離着陸の場面を想定している）。2は常に使う。既定は1である。1と2では、高さの推定とは別に、地表の推定（`dist_bottom` の元）にも、距離センサの値を使う。0にすると、EKF2は距離センサの値を、高さの推定にも地表の推定にも使わないので、地表までの距離も、距離センサからは求まらなくなる。
 
 ここで区別したいのは、この設定が決めるのは「PX4が自分の高さを推定するときの材料」であって、「地表からの高さを保つように飛ぶか」ではないことである。後者を決めるのは、4節の `MPC_ALT_MODE` である。PX4のソースのパラメータの説明にも、地表に対する高さを正確に制御したいなら、`EKF2_RNG_CTRL` ではなく `MPC_ALT_MODE` を使うよう勧める旨が書かれている。
 
@@ -80,6 +99,24 @@ ROS 2では、この `VehicleLocalPosition` を、フェーズ2の4-2節で見�
 - 高さの目標を決める基準になる経路（`MPC_ALT_MODE`）
 
 発展編Aで確かめるのは、後者である。
+
+![距離センサの値をEKF2が使い（EKF2_RNG_CTRLが0なら使わない）、高さの推定（経路1）と、地表の推定から作るdist_bottomになり、dist_bottomがPosition modeの高さのタスク（MPC_ALT_MODE 1、経路2）と、ROS 2の自作のノードに渡ることを示す図](img/advanced_a1_rng_paths.svg)
+
+<details>
+<summary>同じ図（mermaid版）</summary>
+
+```mermaid
+flowchart TB
+    S["下向きの距離センサ<br/>Gazeboの模型の中<br/>真下までの距離を測る"] -->|"EKF2_RNG_CTRL<br/>0なら使わない"| E["EKF2（位置の推定）<br/>地表の推定（設定1・2で）<br/>高さの推定の材料<br/>（設定1は条件付き・2は常に）"]
+    E -->|"経路1: 高さの推定"| Z["z<br/>原点からの高さの推定"]
+    E -->|"地表の推定から"| D["dist_bottom<br/>地表までの距離<br/>dist_bottom_valid"]
+    D -->|"経路2: 高さの目標の基準"| T["Position modeの<br/>高さのタスク<br/>MPC_ALT_MODE 1:<br/>地表から高さを保つ"]
+    D -->|"ROS 2で受け取る<br/>発展編A-4"| N["自作のノード（Offboard）<br/>MPC_ALT_MODE は<br/>使われない"]
+```
+
+</details>
+
+図は、距離センサの値が通る2つの経路を、EKF2（位置の推定）から先で分けて描いたものである。経路1は `z`（高さの推定）に入り、経路2は `dist_bottom` を通って、Position modeの高さのタスク（`MPC_ALT_MODE` が1のとき、地表から高さを保つ部分。4節）に届く。自作のノードも `dist_bottom` を受け取るが、そのノードの飛行では `MPC_ALT_MODE` は使われない（6節）。`EKF2_RNG_CTRL` を0にすると、EKF2が距離センサの値を使わないので、どちらの経路にも値が届かない。
 
 ## 4. 高さの基準: `MPC_ALT_MODE`
 
@@ -206,9 +243,11 @@ A-2の最初に、山と谷の地形の模型を作る。この教材の予備�
   - `MPC_ALT_MODE`（4節）、`MPC_HOLD_MAX_XY`: [`src/modules/mc_pos_control/multicopter_altitude_mode_params.c`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mc_pos_control/multicopter_altitude_mode_params.c)
   - `MPC_POS_MODE`（5節）: [`src/modules/mc_pos_control/multicopter_position_mode_params.c`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mc_pos_control/multicopter_position_mode_params.c)
   - `EKF2_RNG_CTRL`（3-3節）: [`src/modules/ekf2/params_range_finder.yaml`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/ekf2/params_range_finder.yaml)
+  - `EKF2_RNG_CTRL` の値ごとに、距離センサの値を高さの推定と地表の推定に使うか（3-3節）: [`src/modules/ekf2/EKF/aid_sources/range_finder/range_height_control.cpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/ekf2/EKF/aid_sources/range_finder/range_height_control.cpp)。地表の推定から `dist_bottom` と `dist_bottom_valid` を作る所（3-2節・3-3節の図）: [`src/modules/ekf2/EKF2.cpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/ekf2/EKF2.cpp)
   - `VehicleLocalPosition`（3-2節）: [`msg/versioned/VehicleLocalPosition.msg`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/msg/versioned/VehicleLocalPosition.msg)
   - ROS 2へ出すトピックの一覧（3-2節）: [`src/modules/uxrce_dds_client/dds_topics.yaml`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/uxrce_dds_client/dds_topics.yaml)
   - 機体 `4016_gz_x500_lidar_down` の設定（3-1節）: [`ROMFS/px4fmu_common/init.d-posix/airframes/4016_gz_x500_lidar_down`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/ROMFS/px4fmu_common/init.d-posix/airframes/4016_gz_x500_lidar_down)
   - 模型（3-1節）: PX4のフォルダの `Tools/simulation/gz/models/x500_lidar_down/model.sdf`。このフォルダは、別のリポジトリ（PX4-gazebo-models）をサブモジュールとして取り込んだもので、v1.17.0が指すコミットの [`models/x500_lidar_down/model.sdf`](https://github.com/PX4/PX4-gazebo-models/blob/b6127f4ec20de867e215fb5f78ae88b80f371909/models/x500_lidar_down/model.sdf) にあたる
   - 5-2節の推定（`FlightTaskManualAcceleration`・`FlightTaskManualAltitudeSmoothVel::_setOutputState()`）と、6節の `MPC_ALT_MODE` を読むタスク（[`src/modules/flight_mode_manager/tasks/ManualAltitude/FlightTaskManualAltitude.hpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/flight_mode_manager/tasks/ManualAltitude/FlightTaskManualAltitude.hpp)）・位置の制御の本体（[`src/modules/mc_pos_control/MulticopterPositionControl.cpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mc_pos_control/MulticopterPositionControl.cpp)）の確認は、v1.17.0のソースを読んだもの。
 - 5-1節の表と、3-2節の「予備の実験」の結果は、この教材の使い捨ての環境（画面なしのPX4 v1.17.0）で確かめたもの。
+- 図（`img/advanced_a1_profile.svg`・`img/advanced_a1_rng_paths.svg`）は、この教材で作ったもの。地形の線は、発展編A-2の2-3節の `height` の式から描いた。

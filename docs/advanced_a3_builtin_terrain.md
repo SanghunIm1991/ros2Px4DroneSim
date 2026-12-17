@@ -363,6 +363,25 @@ pxh> param set MPC_POS_MODE 0
 | `z` | 原点（符号は反対。NEDで下が正） | 約−5のまま | 山の形に合わせて、約−5〜−13〜−1と変わる |
 | `dist_bottom` | 機体の真下の地表 | 斜面が近づくと小さくなる | 約5のまま（4〜6 mの範囲） |
 
+![東西の断面で、東15 mまで平ら、東40 mに高さ8 mの山、東75 mに深さ4 mの谷がある地形の上を、原点から5 mを保つと東約34 mで斜面に当たり、地表から5 mを保つと地形に沿って山を越え、山の頂上では原点からの高さ13 m・dist_bottom 5 mになることを示す図](img/advanced_a1_profile.svg)
+
+<details>
+<summary>同じ図（mermaid版）</summary>
+
+mermaid版では凡例と矢印を描けないため、下の線が地表、上の線が地表から5 mを保つ線である。原点から5 mを保つ線は省いた。
+
+```mermaid
+xychart-beta
+    x-axis "東への距離（m）" [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]
+    y-axis "高さ（m）" -5 --> 15
+    line [0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 1.7, 5.4, 8.0, 5.4, 1.7, 0.2, -0.1, -0.8, -2.7, -4.0, -2.7, -0.8, -0.1, 0.0]
+    line [5.0, 5.0, 5.0, 5.0, 5.0, 5.2, 6.7, 10.4, 13.0, 10.4, 6.7, 5.2, 4.9, 4.2, 2.3, 1.0, 2.3, 4.2, 4.9, 5.0]
+```
+
+</details>
+
+図の青い線が、試行3で機体が通る高さの目安で、`z` は山の頂上で約−13になる。赤い破線は、試行1・2のように原点からの高さが変わらないときの高さで、斜面に近づくと `dist_bottom` が小さくなる。
+
 見分けるときの要点は、次の2つである。
 
 - **`z` が変わらず、`dist_bottom` が変わるとき**: 機体は、原点からの高さを保っている。地表が変わった分が、`dist_bottom` に出る（試行1・2）。
@@ -421,3 +440,4 @@ QGCの **Application Settings** の **Fly View** のタブの **Virtual joystick
   - ROS 2へ出すトピックの一覧（`vehicle_local_position_v1`。2節）: [`src/modules/uxrce_dds_client/dds_topics.yaml`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/uxrce_dds_client/dds_topics.yaml)
   - 5-2節の推定（`FlightTaskManualAcceleration`・`FlightTaskManualAltitudeSmoothVel::_setOutputState()`）と、`MPC_ALT_MODE` を読むタスク（[`src/modules/flight_mode_manager/tasks/ManualAltitude/FlightTaskManualAltitude.hpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/flight_mode_manager/tasks/ManualAltitude/FlightTaskManualAltitude.hpp)）は、v1.17.0のソースを読んだもの（発展編A-1の出典と同じ）。
 - 1節の表と、4〜6節・9節の「予備の実験」の結果は、この教材の使い捨ての環境（画面なしのPX4 v1.17.0。QGCなし、MAVLinkの手動の入力）で確かめたもの。
+- 図（`img/advanced_a1_profile.svg`。発展編A-1と同じ図）は、この教材で作ったもの。地形の線は、発展編A-2の2-3節の `height` の式から描いた。

@@ -165,3 +165,13 @@
 | 節 | 確かめること | 今の記述（想定） |
 |---|---|---|
 | 2-3節 | 図（`docs/img/interlude_vehicles_x500.svg`）とmermaid版の見た目（凡例の2色と、基板の中のセンサの箱が青であること） | 機械点検（はみ出し・重なり・mermaid版との文字の照合・代替テキストの一致）は通った。目視は未確認 |
+
+## 発展編A（[`docs/advanced_a1_terrain_basics.md`](../docs/advanced_a1_terrain_basics.md)〜[`docs/advanced_a4_offboard_terrain.md`](../docs/advanced_a4_offboard_terrain.md)）の図
+
+2026-12-17に作成。生成スクリプトはGit管理外の `notes/gen_advanced_a.py`。図1と図3は曲線や斜めの地表がある図で、箱と縦横の矢印の部品を使わず、文字のはみ出し・重なり・線との重なりを専用の点検で確かめた。
+
+| 節 | 確かめること | 今の記述（想定） |
+|---|---|---|
+| A-1の2節・A-2の2-1節・A-3の7節 | 図1（`docs/img/advanced_a1_profile.svg`）の見た目（山・谷のラベルの位置、頂上の2本の矢印、東約34 mの×の印）と、mermaid版（`xychart-beta`）がGitHubで描かれるか | 機械点検（文字のはみ出し・重なり・線との重なり・3ページのmermaid版の有無）は通った。目視は未確認 |
+| A-1の3-3節 | 図2（`docs/img/advanced_a1_rng_paths.svg`）とmermaid版の見た目 | 機械点検（はみ出し・重なり・線の交差・mermaid版との文字の照合）は通った。目視は未確認 |
+| A-4の1節・2-2節 | 図4（`docs/img/advanced_a4_loop.svg`）・図3（`docs/img/advanced_a4_formula.svg`）とmermaid版の見た目（図3の2行のラベルと、−6の印の強調） | 機械点検は通った。目視は未確認 |
