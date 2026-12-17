@@ -66,7 +66,7 @@
 
 東西で対称（Xが正でも負でも同じ形）で、原点のまわりの平らな場所から離陸する。山と谷は、釣鐘の形（ガウス関数）でなだらかにつなげる。山は、頂上の高さ8 m・広がりの幅8 m、谷は、底の深さ4 m・広がりの幅8 mとした。地形の大きさは、東西・南北とも200 m（X・Yとも−100〜100 m）である。
 
-図はA-1の2節と同じもので、東側の半分を描いている。青い線と赤い破線は、発展編A-3で比べる2つの飛び方の高さで、発展編A-4のノードは青い線を目指す。
+図は発展編A-1の2節と同じもので、東側の半分を描いている。青い線と赤い破線は、発展編A-3で比べる2つの飛び方の高さで、発展編A-4のノードは青い線を目指す。
 
 ![東西の断面で、東15 mまで平ら、東40 mに高さ8 mの山、東75 mに深さ4 mの谷がある地形の上を、原点から5 mを保つと東約34 mで斜面に当たり、地表から5 mを保つと地形に沿って山を越え、山の頂上では原点からの高さ13 m・dist_bottom 5 mになることを示す図](img/advanced_a1_profile.svg)
 
@@ -415,4 +415,4 @@ T5の `ros2 topic echo` を Ctrl+C で止める。T2のQGCのウィンドウを�
   - 模型（3節）: PX4のフォルダの `Tools/simulation/gz/models/x500_lidar_down/model.sdf`。このフォルダは、別のリポジトリ（PX4-gazebo-models）をサブモジュールとして取り込んだもので、v1.17.0が指すコミットの [`models/x500_lidar_down/model.sdf`](https://github.com/PX4/PX4-gazebo-models/blob/b6127f4ec20de867e215fb5f78ae88b80f371909/models/x500_lidar_down/model.sdf) にあたる。
 - 2-3節のスクリプトが書き出す地形の模型とワールドの設定（`terrain.obj`・`terrain.sdf`）は、この教材で書いたものである。ワールドの設定の物理・光・緯度経度の値は、PX4に付属する既定のワールドの値に合わせたが、ファイルそのものは写していない。PX4に付属するGazeboの機体の模型（`x500_lidar_down`。[PX4-gazebo-models](https://github.com/PX4/PX4-gazebo-models)。リポジトリの `LICENSE` によると、Copyright (c) 2022, PX4 Autopilot for Drones、BSD 3-Clause License）は、読者が自分のPCの導入済みのファイルを使い、この教材には含めていない。
 - 2-2節の、heightmapの当たり判定のずれと、メッシュで式の値と合ったことは、この教材の使い捨ての環境（画面なしのPX4 v1.17.0とGazebo）で確かめたもの。
-- 図（`img/advanced_a1_profile.svg`。発展編A-1と同じ図）は、この教材で作ったもの。地形の線は、発展編A-2の2-3節の `height` の式から描いた。
+- 図（`img/advanced_a1_profile.svg`。発展編A-1と同じ図）は、この教材で作ったもの。地形の線は、2-3節の `height` の式から描いた。
