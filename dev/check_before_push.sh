@@ -43,6 +43,10 @@ echo "== 1-2 アカウント名（未pushの追加行。著作権者の表示と
 ACCOUNT=$(git config user.name)
 [ -n "$ACCOUNT" ] && added | grep -iF "$ACCOUNT" | cut -c1-200
 
+echo "== 1-2 PCの実測値らしい数（未pushの追加行。設定値・コードの周期・計算した値・製品の諸元にも当たるので1件ずつ読む）"
+MEAS='[0-9][0-9.]*(〜[0-9.]+)? ?(秒|分|Hz|GB|MB)|数秒|秒ごと|RTF|[Rr]eal[ -]?[Tt]ime [Ff]actor'
+added | grep -oE ".{0,20}($MEAS).{0,8}" | sort -u
+
 echo "== 1-2 追跡してはいけないもの"
 git ls-files | grep -E '^(notes|ws|ros2_ws|px4_ws|build|install|log|PX4-Autopilot|Micro-XRCE-DDS-Agent|\.vscode|\.idea)/|^\.claude/settings\.local\.json$|(^|/)(Thumbs\.db|Desktop\.ini|\.DS_Store)$|\.(env|pem|key|tar|vhdx|ulg)$|rosbag2_'
 

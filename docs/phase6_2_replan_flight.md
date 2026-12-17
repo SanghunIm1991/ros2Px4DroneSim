@@ -408,7 +408,7 @@ source ~/px4_ws/install/setup.bash
 
 - **`ros2 lifecycle set /planner_server configure` で `Node not found` が出る**: T8のコマンドが、その時点で計画器のノードを見つけられず、切り替えは送られていない。計画器は「未設定」のままなので、そのまま `activate` を実行すると、`Unknown transition requested, available ones are:` と、`configure [1]`・`shutdown [5]` が表示されて断られる。数秒待ってから `configure` をやり直し、`ros2 lifecycle get /planner_server` が `inactive [2]` になってから `activate` を実行する（計画器を起動した直後に、ノードを見つけるのに時間がかかるためと考えられるが、確かめてはいない）。
 - **T5に `Message Filter dropping message: frame 'link' ... for reason 'the timestamp on the message is earlier than all the data in the transform cache'` が出る**: 地図が、LiDARの値を地図に置くためのTF（`map` → `link`）を、その値の時刻の分まで得られず、その値を捨てたという表示である。文言は「キャッシュの全データより前」だが、`tf2_ros` のソースでは、TFを待っても得られなかった場合（待つ時間を過ぎた場合など）も、この文言で表示される。この表示は2.5秒に1回までに間引かれるので、捨てられた数は表示の数より多いことがある。
-  - 飛行中に、間を空けて時々出る程度なら、地図への影響は小さい（筆者の環境では、十数秒〜1分余りに1回出たが、壁は書き込まれ、目的地に着いた）。
+  - 飛行中に、間を空けて時々出る程度なら、地図への影響は小さい（筆者の環境では、間を空けて時々出たが、壁は書き込まれ、目的地に着いた）。
   - ノードが終わった後に2.5秒ごとに出続けるのは、TF（`map` → `base_link`）が送られなくなったためで、問題ない。
   - 飛行中に2.5秒ごとに出続け、地図に壁が書き込まれないときは、下の「RViz2の地図に壁が書き込まれない」の項目を確かめる。
 - **T6が「最初の経路を待つ」のまま進まない**: 1-3節の有効化をしていない。T8で `ros2 lifecycle get /planner_server` を実行し、`active` かを確かめる。

@@ -46,7 +46,7 @@ def parse(text):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 2 or sys.argv[1] in ('-h', '--help'):
         sys.exit(__doc__)
     pairs = parse(pathlib.Path(sys.argv[1]).read_text(encoding='utf-8'))
     texts, bad = {}, 0
