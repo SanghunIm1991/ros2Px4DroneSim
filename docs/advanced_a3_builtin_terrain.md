@@ -13,7 +13,7 @@
 > **期待する結果の出どころ**:
 >
 > - **使い捨ての環境で確かめたもの**（2026-12-16。画面なしのPX4 v1.17.0。QGroundControlはつながず、手動の操縦の入力をMAVLinkで直接送った。離陸の高さは約5 m。ワールドを渡す方法は、この手順書の `make` の環境変数ではなく、別の方法を使った）: 各試行で、機体が地表からの高さをどうしたか（4〜6節の高さの結果）。具体的には、`MPC_POS_MODE` 4・`MPC_ALT_MODE` 2（どちらも既定）と、`MPC_POS_MODE` 4・`MPC_ALT_MODE` 1では、高さ一定のまま山へ近づいたこと（4・2では、そのまま東約34 mで山の斜面に接触した）。`MPC_POS_MODE` 0・`MPC_ALT_MODE` 1では、地表から約5 mを保って山を越え、谷へ下りたこと（`dist_bottom` は4.1〜5.9 m）。`MPC_POS_MODE` 0・`MPC_ALT_MODE` 0と、`MPC_POS_MODE` 0・`MPC_ALT_MODE` 2では、高さ一定のまま東約34 mで山の斜面に接触したこと（9節）。
-> - **画面なしのPX4で確かめたもの**（2026-12-18。条件は、発展編A-2の出どころの注記と同じ）: 2-2節の、機体が地面にいるときの `dist_bottom` と `z` の値（`z` は、PX4の `listener` コマンドで読んだ）。
+> - **画面なしのPX4で確かめたもの**（2026-12-18。条件は、発展編A-2の出どころの注記と同じ）: 2-2節の、機体が地面にいるときの `dist_bottom` と `z` の値（`z` は、PX4の `listener` コマンドで読んだ）。9節の課題3の、約3 mで飛ばしたときの結果（1回。手動の操縦の入力はMAVLinkで直接送り、東へ約0.95 m/sで75 mまで進めた。`y` を表示して東約85 mで止める手順は、確かめていない）。
 > - **想定したもの**（実際に動かした表示に差し替える予定）: QGCの仮想ジョイスティックでの操作・画面の見え方、T1の起動と `param` の表示、飛行中の `ros2 topic echo` に流れる数の並び（`dist_bottom` の範囲は予備の実験に合わせ、そのほかの値は地形の式から計算した）、スティックの手応え。
 > - **実行ごとに変わる部分**: 時刻・pid・ID・`dist_bottom` と `z` の細かい値・ユーザー名入りのパス（`<username>` と書いた）。
 
@@ -417,7 +417,7 @@ QGCの **Application Settings** の **Fly View** のタブの **Virtual joystick
 
 1. `MPC_POS_MODE` を0にしたまま、`MPC_ALT_MODE` を0にして、6節と同じように東へ進める。予備の実験では、原点からの高さ約5 mのまま、東約34 mで斜面に接触した（地表までの距離0.34〜0.59 m）。4-2節と同じく、`dist_bottom` が2 m前後まで小さくなったら止める。
 2. `MPC_POS_MODE` を0にしたまま、`MPC_ALT_MODE` を2にして、同じことをする。予備の実験では、こちらも、東約34 mで斜面に接触した。`MPC_ALT_MODE` の2は、止まっているときは地表から、水平に動いているときは原点から高さを決める設定なので（発展編A-1の4節）、動いている間は、原点からの高さが保たれると考えられる。止まったままの地形ホールドの動き（止まったときに地表からの高さに合わせて高さが変わるか）は、予備の実験では確かめていないので、この手順書では、結果を示さない。
-3. 試行3を、離陸の高さを変えて（たとえば、約3 m）行い、`dist_bottom` の範囲が、離陸の高さを中心にして変わるかを調べる。予備の実験は、約5 mだけで行ったので、結果は確かめていない。ぶつかったら、T1を止めて起動し直す（3節）。
+3. 試行3を、離陸の高さを変えて（たとえば、約3 m）行い、`dist_bottom` の範囲が、離陸の高さを中心にして変わるかを調べる。使い捨ての環境で約3 mで1回飛ばすと、`dist_bottom` は約2.8〜3.3 mに収まり、機体は山を越えた。ただし、`z` は約−3のまま、ほとんど変わらなかった。低い所をゆっくり進む間は、PX4が距離センサの値を高さの推定の基準に使い続けるためである（[発展編A-2の6節](advanced_a2_terrain_world.md#6-課題任意)の課題2）。そのため、7節の `z` を使った見分け方と、6節の `z` で止める所を決める方法は使えない。T6では `z` の代わりに `y`（東への距離）を表示し、約85になったらスティックを中央に戻して止める。ぶつかったら、T1を止めて起動し直す（3節）。
 
 ## つまずきやすい点
 
@@ -440,5 +440,6 @@ QGCの **Application Settings** の **Fly View** のタブの **Virtual joystick
   - `VehicleLocalPosition`（`dist_bottom`・`z`。2節・4〜7節）: [`msg/versioned/VehicleLocalPosition.msg`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/msg/versioned/VehicleLocalPosition.msg)
   - ROS 2へ出すトピックの一覧（`vehicle_local_position_v1`。2節）: [`src/modules/uxrce_dds_client/dds_topics.yaml`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/uxrce_dds_client/dds_topics.yaml)
   - 5-2節の推定（`FlightTaskManualAcceleration`・`FlightTaskManualAltitudeSmoothVel::_setOutputState()`）と、`MPC_ALT_MODE` を読むタスク（[`src/modules/flight_mode_manager/tasks/ManualAltitude/FlightTaskManualAltitude.hpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/flight_mode_manager/tasks/ManualAltitude/FlightTaskManualAltitude.hpp)）は、v1.17.0のソースを読んだもの（発展編A-1の出典と同じ）。
-- 1節の表と、4〜6節・9節の「予備の実験」の結果は、この教材の使い捨ての環境（画面なしのPX4 v1.17.0。QGCなし、MAVLinkの手動の入力）で確かめたもの。
+- 距離センサの値を高さの推定の基準に使う条件（9節の課題3）: PX4 v1.17.0の [`src/modules/ekf2/EKF/aid_sources/range_finder/range_height_control.cpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/ekf2/EKF/aid_sources/range_finder/range_height_control.cpp)
+- 1節の表と、4〜6節・9節の「予備の実験」と、9節の課題3の約3 mの結果は、この教材の使い捨ての環境（画面なしのPX4 v1.17.0。QGCなし、MAVLinkの手動の入力）で確かめたもの。
 - 図（`img/advanced_a1_profile.svg`。発展編A-1と同じ図）は、この教材で作ったもの。地形の線は、発展編A-2の2-3節の `height` の式から描いた。

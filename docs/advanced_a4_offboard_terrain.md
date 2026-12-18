@@ -13,6 +13,7 @@
 > **期待する結果の出どころ**:
 >
 > - **確かめたもの（5-3節のノードのログ）**: このページのノードを、使い捨ての環境で3回飛ばした（2026-12-17。画面なしのPX4 v1.17.0）。5-3節のノードのログと、6節の `dist_bottom` と `z` の値は、そのうち3回目（`SPEED` 0.75）のログから写した。本文の手順との違いは、QGCを使わない（`NAV_DLL_ACT` を0にした）こと、PX4のインスタンス0・Agentのポート8899・別の `ROS_DOMAIN_ID` を使ったこと、ワールドを使い捨てのフォルダに置き、`make` を使わずビルド済みのPX4を直接起動したこと、`COM_OF_LOSS_T` を既定の1秒から5秒にしたことである。1回目（`SPEED` 1.5）は、2-3節の結果（`dist_bottom` が2.6〜7.2 m）の出どころである。2回目（`SPEED` 0.75。`COM_OF_LOSS_T` は本文と同じ既定の1秒）は、途中でReturnに移り、ノードが終わった。PX4がOffboardの合図を失ったとみなしたと考えられる（ノードのログのとぎれと、PX4のソースからの見立て）。これが、つまずきやすい点の1項目の出どころであり、3回目で `COM_OF_LOSS_T` を5秒にした理由である。本文の手順と同じ既定の `COM_OF_LOSS_T` で、`SPEED` 0.75のまま最後まで飛ばした確かめは無い。つまずきやすい点の、`COM_OF_LOSS_T` を広げて戻す手順は、`pxh>` では確かめていない。3回目は、同じ値をPX4のコマンドのクライアントで送った。
+> - **確かめたもの（8節の課題1）**: 約3 mで飛ばしたときの結果は、`TARGET_AGL` だけを3.0に変えたこのページのノードを、上の3回目と同じ条件で1回飛ばして確かめた（2026-12-18）。
 > - **想定のもの**: 4節のビルドの表示、5-1節の `make` での起動の表示、5-2節の `param show` の表示、6節の `ros2 topic echo` の表示、QGCとGazeboの画面の様子は、確かめておらず、**想定**である。
 > - **想定の根拠**: ビルドの表示の形は、フェーズ3の5節で確かめた形に合わせた。5-1節・5-2節の表示は、発展編A-2の3節の表示（`make` を使わない起動で確かめた。`Starting gz gui` の行と、1行目のワールドのパスは想定）・発展編A-3の4-1節の表示（想定）と同じ形にした。6節の表示の値は、5-3節のノードのログの値を写したもので、`ros2 topic echo` で確かめたものではない。
 > - **コードの点検**: コードは、`py_compile` による文法の点検と、ROS 2のリンタ（`ament_flake8`）を通した（2026-12-17）。
@@ -579,7 +580,7 @@ ros2 run drone_offboard terrain_follow
 
 どの課題も、変えたあとは、4節のビルドをし直す。山にぶつかる可能性があるので、斜面が近づいたら、7節のとおり、QGCの **Land** で止める。
 
-1. `TARGET_AGL` を3.0に変えて飛ばす。`dist_bottom` が、3を中心にした範囲に変わるかを予想してから確かめる。範囲の幅は、5のときと比べて、どうなると考えるか。
+1. `TARGET_AGL` を3.0に変えて飛ばす。`dist_bottom` が、3を中心にした範囲に変わるかを予想してから確かめる。範囲の幅は、5のときと比べて、どうなると考えるか。使い捨ての環境で1回飛ばすと、約2.8〜3.2 mの範囲だった。なお、この高さでは、`z` は山や谷の上でも約−3のまま、ほとんど変わらない。低い所をゆっくり進む間は、PX4が距離センサの値を高さの推定の基準に使い続けるためで（[発展編A-2の6節](advanced_a2_terrain_world.md#6-課題任意)の課題2）、機体は実際には山の形に沿って上下している。
 2. `SPEED` を1.5に変えて飛ばし、`dist_bottom` の範囲が、2-3節に書いた結果（2.6〜7.2 m）と同じくらいになるかを確かめる。速さは0.75のときの2倍である。`dist_bottom` の5からの外れの最大（0.75のときは、6節の4.2〜5.8 mから約0.8 m）が、何倍になったかを計算する。
 3. `MAX_STEP` を0.2に変えて飛ばす。高さの目標を、今の高さから0.2 mまでしか離せなくなる。斜面で、目標が機体を引き上げる力が弱まると考えて、`dist_bottom` の範囲がどうなるかを予想してから確かめる。
 
@@ -608,6 +609,7 @@ ros2 run drone_offboard terrain_follow
   - `VehicleLocalPosition`（`dist_bottom`・`dist_bottom_valid`。1節・2節）: [`msg/versioned/VehicleLocalPosition.msg`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/msg/versioned/VehicleLocalPosition.msg)
   - オフボード制御で `MPC_ALT_MODE` が使われないこと（2-4節）: `MPC_ALT_MODE` を読む手動の高さのタスク [`src/modules/flight_mode_manager/tasks/ManualAltitude/FlightTaskManualAltitude.hpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/flight_mode_manager/tasks/ManualAltitude/FlightTaskManualAltitude.hpp) と、位置の制御の本体 [`src/modules/mc_pos_control/MulticopterPositionControl.cpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mc_pos_control/MulticopterPositionControl.cpp)（発展編A-1の出典と同じ）。
   - `MPC_ALT_MODE`・`MPC_POS_MODE`（2-4節・5-2節）: [`src/modules/mc_pos_control/multicopter_altitude_mode_params.c`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mc_pos_control/multicopter_altitude_mode_params.c)・[`src/modules/mc_pos_control/multicopter_position_mode_params.c`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/mc_pos_control/multicopter_position_mode_params.c)
+- 距離センサの値を高さの推定の基準に使う条件（8節の課題1）: PX4 v1.17.0の [`src/modules/ekf2/EKF/aid_sources/range_finder/range_height_control.cpp`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/src/modules/ekf2/EKF/aid_sources/range_finder/range_height_control.cpp)
 - サンプルのコードは、この教材で書いたもの（Apache License 2.0）。2-3節の地形の傾きの値は、発展編A-2の2-3節の `height` の式を数値微分して、この教材で計算したもの。
 - 完了条件の目安（4〜6 m）の元にした範囲（4.1〜5.9 m）は、発展編A-3の予備の実験（この教材の使い捨ての環境。画面なしのPX4 v1.17.0。QGCなし、MAVLinkの手動の入力）で確かめたもので、このページのノードで確かめたものではない。このページのノードの `dist_bottom` の範囲（4.2〜5.8 m。`SPEED` 0.75）は、使い捨ての環境（画面なしのPX4 v1.17.0。QGCなし。`COM_OF_LOSS_T` を5秒）で、1回飛ばして確かめた。`SPEED` 1.5の結果（2.6〜7.2 m）も、同じ環境（`COM_OF_LOSS_T` は既定）で、1回飛ばして確かめた。
 - 図（`img/advanced_a4_formula.svg`・`img/advanced_a4_loop.svg`）は、この教材で作ったもの。
