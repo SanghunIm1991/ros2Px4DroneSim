@@ -71,8 +71,9 @@ PX4・Gazebo・ROS 2を使い、3Dの環境でドローンを飛ばし、障害�
 |---|---|
 | [docs/learning_plan.md](docs/learning_plan.md) | 学習計画（各フェーズの内容・前提・完了条件、作る予定の手順書） |
 | [dev/idea_origin.md](dev/idea_origin.md) | 構想（目的・ゴール・6つの段階・技術を選んだ理由・先に確かめること） |
-| [dev/handoff_from_parent.md](dev/handoff_from_parent.md) | 立ち上げの経緯・親プロジェクトから引き継いだ知見・未決事項 |
-| [dev/handoff_history.md](dev/handoff_history.md) | 申し送りの過去の再開の手がかり（作業の経緯の記録） |
+| [dev/handoff_from_parent.md](dev/handoff_from_parent.md) | 立ち上げの経緯・決まっていること・作業の再開の手がかり |
+| [dev/technical_notes.md](dev/technical_notes.md) | 確かめた技術的な事実・罠と、親プロジェクトから引き継いだ知見 |
+| [dev/handoff_history.md](dev/handoff_history.md) | 申し送りの過去の再開の手がかりと、片付いた節（作業の経緯の記録） |
 | [dev/qa_log.md](dev/qa_log.md) | 判断・承認の記録 |
 | [dev/pending_checks.md](dev/pending_checks.md) | 手順書の期待する結果のうち、想定のままで、実際の表示で確かめる項目の一覧 |
 | [dev/public_release_review.md](dev/public_release_review.md) | 公開前と更新のたびの点検の観点と実施記録 |

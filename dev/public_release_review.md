@@ -19,8 +19,8 @@
 | 認証情報 | APIキー、トークン、パスワード、秘密鍵 | 全ファイル・全履歴 |
 | コミットの名義 | author・committerの名前とメールアドレスが、GitHubのnoreplyアドレス（`<数字>+<ユーザー名>@users.noreply.github.com`）になっているか | `git log` のメタデータ |
 | 本文の個人情報 | 実名、実メールアドレス、GitHubのアカウント名（手順書では `<username>` に伏せる。`LICENSE`・`README.md`・`CLAUDE.md` の著作権者の表示と、リポジトリのURLにあるアカウント名は意図して載せているので、対象外） | [`dev/qa_log.md`](qa_log.md)、手順書 |
-| PC固有の情報 | ユーザー名を含むパス（`/home/<名前>`、`C:\Users\<名前>`）、ドライブ構成、RAM・ディスク容量・ビルドの時間などの実測値（READMEの「確認した環境」を作る場合は、そこだけ対象外。ただし項目が増えていないかは見る） | `docs/`・`dev/` 全体、特に環境構築と申し送り |
-| PCの利用状況 | PCの具体的な用途など、個人の生活を推測させる記述、スペックの制約、PCの扱いへの注意の言及 | [`CLAUDE.md`](../CLAUDE.md)、[`dev/handoff_from_parent.md`](handoff_from_parent.md)、構想の文書 |
+| PC固有の情報 | ユーザー名を含むパス（`/home/<名前>`、`C:\Users\<名前>`）、ドライブ構成、RAM・ディスク容量・ビルドの時間などの実測値（READMEの「確認した環境」を作る場合は、そこだけ対象外。ただし項目が増えていないかは見る） | `docs/`・`dev/` 全体、特に環境構築・申し送り・技術メモ |
+| PCの利用状況 | PCの具体的な用途など、個人の生活を推測させる記述、スペックの制約、PCの扱いへの注意の言及 | [`CLAUDE.md`](../CLAUDE.md)、[`dev/handoff_from_parent.md`](handoff_from_parent.md)、[`dev/technical_notes.md`](technical_notes.md)、構想の文書 |
 | 追跡してはいけないもの | 個人メモ（`notes/`）、練習用のワークスペース（`px4_ws/`・`ros2_ws/`・`ws/`）、PX4・Agentのソースとビルドの生成物、飛行の記録（`.ulg`・`rosbag2_*`）、`.env`・鍵ファイル、WSLのエクスポート | `.gitignore` と `git ls-files` |
 | 画像の写り込み | スクリーンショット（Gazebo・QGroundControlの画面等）に、画面上の個人情報・ほかのウィンドウ・書類が写っていないか。メタデータ | `docs/img/`（作ったとき） |
 
@@ -42,7 +42,7 @@
 
 ### 1-3. 目視点検
 
-- [`CLAUDE.md`](../CLAUDE.md)・[`dev/handoff_from_parent.md`](handoff_from_parent.md)・[`dev/handoff_history.md`](handoff_history.md) に、PCの利用状況やスペックの制約、PCの扱いへの注意の言及が、公開してよい書き方で残っているか。
+- [`CLAUDE.md`](../CLAUDE.md)・[`dev/handoff_from_parent.md`](handoff_from_parent.md)・[`dev/technical_notes.md`](technical_notes.md)・[`dev/handoff_history.md`](handoff_history.md) に、PCの利用状況やスペックの制約、PCの扱いへの注意の言及が、公開してよい書き方で残っているか。
 - `docs/`・`dev/` の実測のPCの値（RAM・ディスク容量・PX4のビルドの時間など）が、公開してよい範囲か。
 - [`dev/qa_log.md`](qa_log.md) に新しく足した行に、アカウント名・実メール・PC固有の情報・個人の練習環境の状態（`notes/` に書くべき内容）が入っていないか。
 - 前回の実施以降に足した画像があれば、1枚ずつ開いて写り込みを確かめる。
