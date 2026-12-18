@@ -211,7 +211,7 @@
 | Tips集 | [`docs/tips.md`](tips.md) | 作成済み（2026-11-04）。読み物で、コマンドは無い。PX4の事実はv1.17の文書とソースで、MAVROSの事実はMAVROSのリポジトリの文書とrosdistroで確かめた。MAVROSは導入しておらず、動かしていない |
 | 発展編A-1 | [`docs/advanced_a1_terrain_basics.md`](advanced_a1_terrain_basics.md) | 下書き（2026-12-16）。読み物で、コマンドは無い。PX4の事実はv1.17.0のソースで確かめた。5-1節の表は予備の実験（画面なしのPX4）の結果。図は作成し、SVGの見た目を確かめた（2026-12-18。mermaid版の見た目は未確認） |
 | 発展編A-2 | [`docs/advanced_a2_terrain_world.md`](advanced_a2_terrain_world.md) | 下書き（2026-12-16）。地形のスクリプトの表示は、一時的なフォルダへの出力で確かめた。PX4の起動の表示と `ros2 topic echo` の表示は、画面なしのPX4（QGCなし・`make` を使わない起動）で確かめた（2026-12-18）。`make` での起動・QGCとGazeboの画面は想定のまま。図は作成し、SVGの見た目を確かめた（2026-12-18。mermaid版の見た目は未確認） |
-| 発展編A-3 | [`docs/advanced_a3_builtin_terrain.md`](advanced_a3_builtin_terrain.md) | 下書き（2026-12-17）。3つの試行の高さの結果は、予備の実験（画面なしのPX4、QGCなし・MAVLinkの手動の入力）で確かめた。QGCの仮想ジョイスティックでの操作・`param` と `ros2 topic echo` の表示は想定のまま。図は作成し、SVGの見た目を確かめた（2026-12-18。mermaid版の見た目は未確認） |
+| 発展編A-3 | [`docs/advanced_a3_builtin_terrain.md`](advanced_a3_builtin_terrain.md) | 下書き（2026-12-17）。3つの試行の高さの結果は、予備の実験（画面なしのPX4、QGCなし・MAVLinkの手動の入力）で確かめた。QGCの仮想ジョイスティックでの操作・`param` と、飛行中の `ros2 topic echo` の表示は想定のまま（地面にいるときの値は確かめた。2026-12-18）。図は作成し、SVGの見た目を確かめた（2026-12-18。mermaid版の見た目は未確認） |
 | 発展編A-4 | [`docs/advanced_a4_offboard_terrain.md`](advanced_a4_offboard_terrain.md) | 下書き（2026-12-17）。ノードのログと `dist_bottom` の範囲（4.2〜5.8 m）は、画面なしのPX4（QGCなし・`COM_OF_LOSS_T` 5秒）で飛ばして確かめた。ビルド・`make` での起動・`param show`・`ros2 topic echo`・画面の表示は想定のまま。図は作成し、SVGの見た目を確かめた（2026-12-18。mermaid版の見た目は未確認） |
 
 ## 6. 未決事項

@@ -162,6 +162,7 @@ PX4の安定版の文書（PX4-Autopilotのリポジトリの `release/1.17` の
 - **開く受け口**: Agent（`udp4 -p <ポート>`）とPX4のMAVLinkの受け口は、PCのすべてのネットワークで待ち受ける（既定の動き）。確かめる時間は短くし、終わったらすぐ止める。`GZ_IP` を付けないGazeboのコマンドは、発見の通信をPCの外のネットワークへも出すことがあるので、付けて使う。止めた後、PX4のロックのファイル（`/tmp/px4_lock-<番号>`・`/tmp/px4-sock-<番号>`）が残る。
 - **自作のノードを使うときはインスタンス0**: 教材のノードは、PX4への指令の宛先の機体の番号を1に決め打ちしている（`target_system = 1`）。PX4は、インスタンスの番号に1を足した値を `MAV_SYS_ID` にし、commanderは起動のときにだけ読むので、インスタンス0でないと指令が拒まれる。インスタンス0で起動するときは、ほかのPX4が動いていないこと（`pgrep -x px4`）と、`/tmp/px4_lock-0`・`/tmp/px4-sock-0` が無いことを確かめる。終わったら、自分のPX4を止めた後に、もう一度 `pgrep -x px4` が空であることを確かめたときだけ、この2つを消す（実行中にユーザーが起動したPX4のものを消さないため）。作業フォルダ・`GZ_PARTITION`・Agentのポート・`ROS_DOMAIN_ID` は、ほかと同じく分ける。
 - **ライフサイクルの切り替え**: スクリプトの中で最初に `ros2 lifecycle set` を呼ぶと、デーモンの起動の直後で、ノードが見つからない（`Node not found`）ことがある。先に `ros2 daemon start` をして待ち、成功するまでやり直す。
+- **`ros2 topic echo` の始め方**: スクリプトの中で起動の直後に呼ぶと、トピックの型が分からず（`Could not determine the type for the passed topic`）、すぐ終わることがある（2026-12-18）。記録のファイルに値が出たことを確かめてから、離陸させる。型の名前（`px4_msgs/msg/VehicleLocalPosition`）も渡せば防げる見込みだが、確かめていない。
 - **中継の止め方**: `ros2 run ros_gz_bridge parameter_bridge` を止めても、子の `parameter_bridge` が残ることがあった。確かめるときは、`/opt/ros/jazzy/lib/ros_gz_bridge/parameter_bridge` を直接起動し、そのPIDを止める。
 
 ### 5-3. PX4のシミュレーションで確かめた罠（2026-11-22）
