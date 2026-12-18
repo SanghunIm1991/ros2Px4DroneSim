@@ -14,7 +14,8 @@
 >
 > - **使い捨ての環境で確かめたもの**（2026-12-16。画面なしのPX4 v1.17.0。QGroundControlはつながず、手動の操縦の入力をMAVLinkで直接送った。ワールドを渡す方法は、この手順書の `make` の環境変数ではなく、別の方法を使った）: 地形の形と、メッシュの頂点の数・三角形の数（2-1節・2-4節）、既定のまま `dist_bottom_valid` が真、`dist_bottom_sensor_bitfield` が1になること（4節）。
 > - **スクリプトを実行して確かめたもの**（2026-12-16）: 2-4節の、スクリプトの表示（1行目）と、できる2つのファイル（出力先を一時的なフォルダにして実行した。PX4のフォルダへ書き出す形では、まだ実行していない）。引数を付けないときに使い方を表示して終わること。
-> - **想定したもの**（実際に動かした表示に差し替える予定）: 3節の `make` での起動の表示（T1）、QGCとGazeboの画面の見え方、3節のAgentの表示（T3。形はフェーズ2の3節で確かめたもの）、4節・6節の `ros2 topic echo` の表示（値の大きさは、機体の仕様と地形の式から想定した。実行ごとに変わる）。
+> - **画面なしのPX4を飛ばして確かめたもの**（2026-12-18）: 3節のT1の表示（`Starting gz gui` の行を除く）、4節の `ros2 topic echo` の表示、4-2節の東へ約20 mの移動、6節の課題2の値。地形は、2-3節のスクリプトをこのページから取り出して作った。本文の手順との違いは、`make` を使わずビルド済みのPX4を直接起動したこと、ワールドを使い捨てのフォルダに置いたこと、QGCを使わず（`NAV_DLL_ACT` を0にした）離陸と移動をコマンドで指示したこと、離陸の高さを3 mにしたこと、別のインスタンスの番号・Agentのポート・`ROS_DOMAIN_ID` を使ったことである。3節の `model:` の行の末尾の番号（`_0`）は、2026-12-17に、インスタンス0で起動したときの表示による。
+> - **想定したもの**（実際に動かした表示に差し替える予定）: 3節の `make` での起動そのものと `Starting gz gui` の行、QGCとGazeboの画面の見え方、3節のAgentの表示（T3。形はフェーズ2の3節で確かめたもの）、6節の課題1の表示。
 > - **実行ごとに変わる部分**: 時刻・pid・ID・`dist_bottom` の細かい値・ユーザー名入りのパス（`<username>` と書いた）。
 
 ## 0. 学習目標と完了条件
@@ -29,7 +30,7 @@
 
 1. 2-4節のスクリプトが、`terrain.sdf` と `terrain.obj` を作る。
 2. 3節の起動で、Gazeboに山と谷のある地形と機体が現れる。
-3. `ros2 topic echo` で、`dist_bottom` の値が表示され、`dist_bottom_valid` が `true` になっている（4節）。
+3. `ros2 topic echo` で、`dist_bottom` の値が表示され、`dist_bottom_valid` が `True` になっている（4節）。
 
 ## 1. 全体像
 
@@ -285,21 +286,24 @@ MicroXRCEAgent udp4 -p 8888
 
 T3の `source` と `MicroXRCEAgent` は、[フェーズ2の3節](phase2_ros2_observe.md)と同じコマンドで、Agentがまだビルドされていなければ、フェーズ2の2節で作る。
 
-**期待する結果**（想定。T1の抜粋。`<username>` は、各自のユーザー名）:
+**期待する結果**（T1の抜粋。`make` を使わない起動で確かめた。`Starting gz gui` の行は想定。`<username>` は、各自のユーザー名）:
 
 ```text
 # T1（PX4のシミュレーション）
 INFO  [init] Starting gazebo with world: /home/<username>/PX4-Autopilot/Tools/simulation/gz/worlds/terrain.sdf
 INFO  [init] Starting gz gui
 ...
+INFO  [init] Gazebo world is ready
 INFO  [init] Spawning Gazebo model
 ...
-INFO  [uxrce_dds_client] successfully created rt/fmu/out/vehicle_local_position_v1 data writer, topic id: <id>
+INFO  [gz_bridge] world: terrain, model: x500_lidar_down_0
 ...
 INFO  [commander] Ready for takeoff!
+...
+INFO  [uxrce_dds_client] successfully created rt/fmu/out/vehicle_local_position_v1 data writer, topic id: <id>
 ```
 
-`terrain.sdf` が読み込まれたことが、1行目で分かる。Gazeboの画面には、緑色の地形の上に、機体（`x500_lidar_down_0`）が現れる（想定）。機体のまわり（`|X|` < 15 m）は平らで、東と西の遠くに、山の盛り上がりが見える。そのほかの行と、T3の表示（Agentが待ち始め、PX4とつながる）は、フェーズ1の2節・フェーズ2の3節と同じである。
+`terrain.sdf` が読み込まれたことが、1行目で分かる。`world: terrain` の行で、ワールドと機体の名前が分かる。`Ready for takeoff!` と `successfully created` の行の順は、Agentを起動した時期によって変わりうる。Gazeboの画面には、緑色の地形の上に、機体（`x500_lidar_down_0`）が現れる（想定）。機体のまわり（`|X|` < 15 m）は平らで、東と西の遠くに、山の盛り上がりが見える。そのほかの行と、T3の表示（Agentが待ち始め、PX4とつながる）は、フェーズ1の2節・フェーズ2の3節と同じである。
 
 ## 4. ROS 2で、地表までの距離を見る
 
@@ -320,20 +324,20 @@ ros2 topic echo /fmu/out/vehicle_local_position_v1 --field dist_bottom_sensor_bi
 
 どれも、表示が流れ続けるので、数行を見たら、Ctrl+Cで止めてから、次のコマンドを実行する。
 
-**期待する結果**（想定。機体が地面にいるとき。数は実行ごとに変わる。`...` は、同じ形の行が続くことを示す）:
+**期待する結果**（機体が地面にいるとき。数は実行ごとに変わる。`...` は、同じ形の行が続くことを示す）:
 
 ```text
 $ ros2 topic echo /fmu/out/vehicle_local_position_v1 --field dist_bottom
-0.18
+0.17740961909294128
 ---
-0.18
+0.17741620540618896
 ---
 ...
 
 $ ros2 topic echo /fmu/out/vehicle_local_position_v1 --field dist_bottom_valid
-true
+True
 ---
-true
+True
 ---
 ...
 
@@ -345,7 +349,7 @@ $ ros2 topic echo /fmu/out/vehicle_local_position_v1 --field dist_bottom_sensor_
 ...
 ```
 
-`dist_bottom` は、地表までの距離（m）である。地面にいる間は、センサが機体の下に付いている高さの分だけの、小さな値になる（値は想定）。`dist_bottom_valid` が `true` なら、`dist_bottom` が有効で、使ってよい。`dist_bottom_sensor_bitfield` の1は、この値が距離センサから得られたことを表す（発展編A-1の3-2節の表。2はオプティカルフロー）。既定の設定のまま（`EKF2_RNG_CTRL` が1）で、`dist_bottom_valid` が真、`dist_bottom_sensor_bitfield` が1になることは、使い捨ての環境で確かめた。
+`dist_bottom` は、地表までの距離（m）である。地面にいる間は、センサが機体の下に付いている高さの分だけの、小さな値（約0.18 m）になる。`dist_bottom_valid` が `True` なら、`dist_bottom` が有効で、使ってよい。`dist_bottom_sensor_bitfield` の1は、この値が距離センサから得られたことを表す（発展編A-1の3-2節の表。2はオプティカルフロー）。既定の設定のまま（`EKF2_RNG_CTRL` が1）で、`dist_bottom_valid` が真、`dist_bottom_sensor_bitfield` が1になることは、使い捨ての環境で確かめた。
 
 ### 4-2. 離陸したときの値
 
@@ -358,18 +362,18 @@ source ~/px4_ws/install/setup.bash
 ros2 topic echo /fmu/out/vehicle_local_position_v1 --field dist_bottom
 ```
 
-**期待する結果**（想定。離陸の高さを約3 mにしたとき。数は実行ごとに変わる）:
+**期待する結果**（離陸の高さを約3 mにしたときの抜粋。間の行は省いた。数は実行ごとに変わる）:
 
 ```text
-0.18
+0.17740961909294128
 ---
-0.9
+1.0962263345718384
 ---
-2.1
+2.451784372329712
 ---
-2.9
+2.8586606979370117
 ---
-3.0
+2.9958982467651367
 ---
 ...
 ```
@@ -380,7 +384,7 @@ ros2 topic echo /fmu/out/vehicle_local_position_v1 --field dist_bottom
 
 ### 4-3. 値の読み方
 
-- **`dist_bottom_valid` が `false` のとき**: `dist_bottom` は使ってはならない。距離センサの値が無い、またはPX4が地表までの距離の推定を無効にしている状態である。値が有効かどうかは、`dist_bottom` と必ずセットで見る。
+- **`dist_bottom_valid` が `False` のとき**: `dist_bottom` は使ってはならない。距離センサの値が無い、またはPX4が地表までの距離の推定を無効にしている状態である。値が有効かどうかは、`dist_bottom` と必ずセットで見る。
 - **`dist_bottom_sensor_bitfield` が0のとき**: 距離センサからもオプティカルフローからも、値が得られていない。1なら距離センサである。
 - **`dist_bottom` と、原点からの高さの違い**: 平らな場所では、ほぼ同じ値になる。山の上や谷の上では、機体の高さを変えなくても、`dist_bottom` が変わる。これが、発展編A-1の2節の、「原点からの高さ」と「地表からの高さ」の違いである。この違いを、機体を飛ばして確かめるのは、発展編A-3で行う。
 
@@ -391,7 +395,7 @@ T5の `ros2 topic echo` を Ctrl+C で止める。T2のQGCのウィンドウを�
 ## 6. 課題（任意）
 
 1. 4-2節の離陸したままの状態で、`ros2 topic echo /fmu/out/vehicle_local_position_v1 --field z` を別のターミナルで表示し、平らな場所では、`z` の符号を反対にした値が `dist_bottom` とほぼ同じになることを確かめる（`z` は、NEDで下が正なので、上昇すると負になる）。
-2. 4-2節のように離陸して止まったあと、QGCで機体を東へ約28 m移動させ、`dist_bottom` が小さくなることを確かめる（28 m先の地表の高さは、`height` の式で約0.8 mなので、高さ約3 mで止まっていれば、`dist_bottom` は約2.2 mになる見込み。想定）。**28 mより遠くへは移動させない**。移動した後は、同じ高さのまま、地表が上がった分だけ、`dist_bottom` が小さくなる。
+2. 4-2節のように離陸して止まったあと、QGCで機体を東へ約28 m移動させ、`dist_bottom` が小さくなることを確かめる（28 m先の地表の高さは、`height` の式で約0.8 mなので、高さ約3 mで止まっていれば、`dist_bottom` は約2.2 mになる計算である。使い捨ての環境では、計算より少し大きい2.4〜2.6 mの間で変わり続けた。理由は確かめていない）。**28 mより遠くへは移動させない**。移動した後は、同じ高さのまま、地表が上がった分だけ、`dist_bottom` が小さくなる。
 
 ## つまずきやすい点
 
@@ -399,7 +403,7 @@ T5の `ros2 topic echo` を Ctrl+C で止める。T2のQGCのウィンドウを�
 - **`PX4_GZ_WORLD` の名前のつづりが、ファイルの名前と違う**: `terrain.sdf` から `.sdf` を除いた名前と、ワールドの設定の中の `<world name="terrain">` が、環境変数の値とそろっていない場合は、起動しても、機体が現れないなど、期待どおりにならないことがある（想定）。3節の起動の表示の1行目の `terrain.sdf` を確かめる。
 - **`make distclean` の後に、ワールドが見つからない**: 2-5節のとおり、PX4のフォルダの `terrain.obj` と `terrain.sdf` は、`make distclean` で消える。2-4節のスクリプトを、もう一度実行する。
 - **`ros2 topic list` に `/fmu/` のトピックが出ない**: [フェーズ2のつまずきやすい点](phase2_ros2_observe.md#つまずきやすい点)と同じ。T3のAgentが動いているか、T1に `successfully created` の行が出たかを見る。
-- **`dist_bottom_valid` が `false` のまま**: 機体が、下向きのLiDAR付きの `gz_x500_lidar_down` で起動したかを、T1のコマンドで確かめる（`gz_x500` では、下向きのLiDARが無い）。
+- **`dist_bottom_valid` が `False` のまま**: 機体が、下向きのLiDAR付きの `gz_x500_lidar_down` で起動したかを、T1のコマンドで確かめる（`gz_x500` では、下向きのLiDARが無い）。
 
 ## 次へ
 
