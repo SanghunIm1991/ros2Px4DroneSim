@@ -1,6 +1,6 @@
 #!/bin/bash
 # コミットの前の、作業中の文書の点検（dev/public_release_review.md の3-2節）。
-# check_before_push.sh はコミット済みの内容を見るので、まだGitに入っていない新しい文書は、これで点検する。
+# check_before_push.sh はコミット済みの内容を見るので、まだコミットしていない文書（新しい文書と、既存のページの直し）は、これで点検する。
 # 読み取りだけで、ファイルを変えない。--external を付けたときだけ、外部のURLにHEADの要求を送る。
 # 使い方: bash dev/check_new_doc.sh [--external] <Markdownのファイル>...
 # 各見出しの下に何も表示されなければ問題ない（外部のURLは、200以外の行を調べる）。
@@ -75,6 +75,13 @@ for name in sys.argv[1:]:
         if a.lower() > b.lower():
             print(f'{name}:{n1}: 順が逆: 「{a}」の次に「{b}」')
 PY
+
+echo "== 想定の表示があるのに、dev/pending_checks.md にファイル名が無いページ（ページ単位。載っているページに足した想定の表示の漏れは拾えない）"
+for f in "$@"; do
+    grep -q '期待する結果の出どころ' "$f" || continue  # 手順書だけを見る（学習計画等を除く）
+    grep -qE '想定したもの|想定した表示|から想定|（想定' "$f" || continue
+    grep -qF "$(basename "$f")" dev/pending_checks.md || echo "$f"
+done
 
 echo "== 外部のURL（--external のときは状態コードも。GitHubの blob は raw.githubusercontent.com の同じパスで確かめる）"
 URLS=$(grep -ohP 'https?://[^ )>|`）、。]+' "$@" | sort -u)
