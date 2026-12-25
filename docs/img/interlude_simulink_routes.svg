@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 345" width="1130" height="345" font-family="'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif" font-size="14" role="img" aria-label="WindowsのSimulinkとWSLのPX4をつなぐ2つの道。行が道、列が置き場所で、左の列はWindows、中央の列はWSLの中の橋渡し、右の列はWSLの中のPX4。【道1】ROS 2の道では、SimulinkのROS Toolboxのブロックが、DDS（UDP）でMicro XRCE-DDS Agentとつながり、AgentがuXRCE-DDS（UDPの8888番）でPX4 v1.17とつながる。【道2】uORBの道では、SimulinkのuORBのブロックが、Connected I/Oでは IO Server、コードの生成では px4_simulink_app を通して、別のWSLの環境に置いたPX4 v1.16.1のuORBを読み書きする">
+<title>WindowsのSimulinkとWSLのPX4をつなぐ2つの道。行が道、列が置き場所で、左の列はWindows、中央の列はWSLの中の橋渡し、右の列はWSLの中のPX4。【道1】ROS 2の道では、SimulinkのROS Toolboxのブロックが、DDS（UDP）でMicro XRCE-DDS Agentとつながり、AgentがuXRCE-DDS（UDPの8888番）でPX4 v1.17とつながる。【道2】uORBの道では、SimulinkのuORBのブロックが、Connected I/Oでは IO Server、コードの生成では px4_simulink_app を通して、別のWSLの環境に置いたPX4 v1.16.1のuORBを読み書きする</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="1130" height="345" fill="#ffffff"/>
+<g fill="#1a1a1a">
+<path d="M270,95 L440,95" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M690,95 L860,95" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M270,245 L440,245" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M690,245 L860,245" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<rect x="20" y="50" width="250" height="90" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="440" y="50" width="250" height="90" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="860" y="50" width="250" height="90" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<rect x="20" y="200" width="250" height="90" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="440" y="200" width="250" height="90" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="860" y="200" width="250" height="90" rx="8" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<text x="145" y="79" text-anchor="middle" font-weight="bold">【道1】Simulink</text>
+<text x="145" y="99" text-anchor="middle">ROS Toolboxの</text>
+<text x="145" y="119" text-anchor="middle">ブロック</text>
+<text x="565" y="79" text-anchor="middle" font-weight="bold">Micro XRCE-DDS</text>
+<text x="565" y="99" text-anchor="middle">Agent</text>
+<text x="565" y="119" text-anchor="middle">（T3）</text>
+<text x="985" y="79" text-anchor="middle" font-weight="bold">PX4 v1.17</text>
+<text x="985" y="99" text-anchor="middle">この教材の環境</text>
+<text x="985" y="119" text-anchor="middle">（T1）</text>
+<text x="145" y="229" text-anchor="middle" font-weight="bold">【道2】Simulink</text>
+<text x="145" y="249" text-anchor="middle">サポートパッケージの</text>
+<text x="145" y="269" text-anchor="middle">uORBのブロック</text>
+<text x="565" y="229" text-anchor="middle" font-weight="bold">IO Server、または</text>
+<text x="565" y="249" text-anchor="middle">px4_simulink_app</text>
+<text x="565" y="269" text-anchor="middle">（生成したコード）</text>
+<text x="985" y="229" text-anchor="middle" font-weight="bold">PX4 v1.16.1</text>
+<text x="985" y="249" text-anchor="middle">別のWSLの環境</text>
+<text x="985" y="269" text-anchor="middle">（Ubuntu 22.04）</text>
+<text x="355" y="87" text-anchor="middle" font-size="13">DDS</text>
+<text x="355" y="117" text-anchor="middle" font-size="13">（UDP）</text>
+<text x="775" y="87" text-anchor="middle" font-size="13">uXRCE-DDS</text>
+<text x="775" y="117" text-anchor="middle" font-size="13">（UDPの8888番）</text>
+<text x="355" y="237" text-anchor="middle" font-size="13">Connected I/O</text>
+<text x="355" y="267" text-anchor="middle" font-size="13">コードの生成</text>
+<text x="775" y="237" text-anchor="middle" font-size="13">uORB</text>
+<text x="775" y="267" text-anchor="middle" font-size="13">（PX4の中）</text>
+<text x="145" y="30" text-anchor="middle" font-size="13">Windows</text>
+<text x="565" y="30" text-anchor="middle" font-size="13">WSL（橋渡し）</text>
+<text x="985" y="30" text-anchor="middle" font-size="13">WSL（PX4）</text>
+<rect x="20" y="312" width="20" height="14" rx="3" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="48" y="325">ROS 2の道</text>
+<rect x="440" y="312" width="20" height="14" rx="3" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<text x="468" y="325">uORBの道</text>
+<rect x="860" y="312" width="20" height="14" rx="3" fill="#eaf2ff" stroke="#3b6fb6" stroke-width="1.5"/>
+<text x="888" y="325">PX4</text>
+</g></svg>

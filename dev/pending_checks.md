@@ -212,3 +212,21 @@
 | 2-1節 | `--no-nuttx` を外した導入のスクリプトの表示と、`~/.bashrc` の末尾 | `[ubuntu.sh] NuttX Installing Dependencies` で始まる行の後でマイコン向けの道具が入り、エラーで止まらずに終わる |
 | 2-2節 | Arm向けのGCCの版の表示 | `arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009` |
 | 3-1節 | 実機向けのビルドの表示と、できたファイル | `Memory region` の表と `Creating ... px4_fmu-v6x_default.px4` の行が出て、`ls -l` に `.px4` のファイルが1つ出る |
+
+## 間章（[`docs/interlude_simulink.md`](../docs/interlude_simulink.md)）
+
+2026-12-25に下書きを作成。MATLABとSimulinkを入れた環境が無いので、手順と表示は、公式の文書からの想定である。確かめるには、Windowsに、MATLAB・Simulink・ROS Toolboxと、Python・Visual Studioが要る（7節は、UAV Toolboxのサポートパッケージ等も要る）。
+
+| 節 | 確かめること | 今の記述（想定） |
+|---|---|---|
+| 1節 | 図の見た目 | 重なりとはみ出しは無い（機械点検だけ済み） |
+| 3-1節 | `hostname -I` と `ip route show default` の表示 | 既定のNATなら、WSLのアドレスと、`via` の後にWindowsのアドレスが出る |
+| 3-2節・3-3節 | Pythonとコンパイラの設定、`px4_msgs`（`release/1.17`）の型の生成 | `Build succeeded` が出て、`ros2 msg show px4_msgs/VehicleLocalPosition` で項目が並ぶ |
+| 4-1節・4-2節 | 既定のNATのままで、WindowsとWSLの間のトピックが両方の向きに通るか | 通る。通らない場合は4-3節へ進む |
+| 4-3節 | 設定のファイルで相手のアドレスを教えると通るか。`127.0.0.1` の行が要るか | 通る。`127.0.0.1` の行は要る（推定） |
+| 4-4節 | MATLABで `/fmu/out/vehicle_local_position_v1` を受け取れるか | `besteffort` にすると、0に近い3つの数が出る |
+| 5節 | Simulinkの項目の名前と、Displayの値 | 離陸で `z` が約 `-3` になる |
+| 6-2節 | 6-2節の関数とモデルが、エラー無しで更新できるか。Enabled Subsystemの中のBlank Messageの `Sample time` | 更新できる。`Sample time` は `-1`（推定） |
+| 6-3節 | 合図の頻度と、機体の動き | 約10 Hz。5mの高さまで上がり、東へ5m動いて着陸する |
+| 7節 | サポートパッケージの環境の取り込みと、`wsl -l -v` の表示。教材のPX4（v1.17）を受け付けないこと。Gazeboで動くか | 2つの環境が並ぶ。受け付けない（推定）。Gazeboは確かめていない |
+| 9-2節 | ミラーモードで通るか、共有メモリの取り違えが起きるか | 報告が分かれていて、当てにできない。取り違えは起きうる（推定） |
