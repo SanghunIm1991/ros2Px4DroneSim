@@ -8,7 +8,7 @@ WindowsのPCのWSL2（Windowsの上でLinuxを動かす仕組み）に入れたU
 
 > **この手順書の位置づけ**: WSL2・Ubuntu・ROS 2の導入（2節）は、親プロジェクトの [環境構築の手順書](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/setup_wsl2_ros2.md) と同じもので、ここには最低限の実行の手順だけを載せる。各手順の意味や、つまずいたときの詳しい対処は、そちらを読む。親プロジェクトの手順書で既にROS 2 Jazzyを導入している場合は、2節は2-4の確認だけでよい。PX4・Gazebo・QGroundControlの導入（3〜5節）は、この教材で書いたもの。PCとROS 2の導入から始める場合も、この手順書だけで進められる。
 >
-> **期待する結果の出どころ**: 2節の表示は、親プロジェクトの手順書と同じもの（そこでの注記のとおり、筆者の環境で確かめたものと、仕様から想定したものが混ざる）。3節の `gz sim --version` の表示と、4-1の仮想環境の表示、4-2のソースの取得の表示、4-3の導入のスクリプトの表示、4-4の2通りのGazeboの表示、4-5のビルドの表示、5節のQGroundControlの導入の表示、6節のT1とT2の表示は、筆者の環境で確かめたもの。版の数字・時刻・パスなど、環境や実行ごとに変わる部分は、その旨を各所に書いた。
+> **期待する結果の出どころ**: 2節の表示は、親プロジェクトの手順書と同じもの（そこでの注記のとおり、筆者の環境で確かめたものと、仕様から想定したものが混ざる）。3節の `gz sim --version` の表示と、4-1の仮想環境の表示、4-2のソースの取得の表示、4-3の導入のスクリプトの表示、4-4の2通りのGazeboの表示、4-5のビルドの表示、5節のQGroundControlの導入の表示、6節のT1とT2の表示は、筆者の環境で確かめたもの。ただし、4-1の `python3-venv` が無いときのエラーの表示は、実際に起こして確かめたものではなく、Ubuntu 24.04のPython 3.12の `venv` のソースから想定したもの。版の数字・時刻・パスなど、環境や実行ごとに変わる部分は、その旨を各所に書いた。
 
 ## 0. 学習目標と完了条件
 
@@ -195,9 +195,11 @@ Released under the Apache 2.0 License.
 
 ### 4-1. PX4専用のPythonの仮想環境
 
-PX4のビルドに要るPythonのパッケージを入れる仮想環境（Pythonのパッケージを、ほかと分けて入れておく場所）を `~/px4-venv` に作り、有効にする。`--system-site-packages` は、仮想環境の中からも、aptで入れたPythonのパッケージを使えるようにする指定である。
+PX4のビルドに要るPythonのパッケージを入れる仮想環境（Pythonのパッケージを、ほかと分けて入れておく場所）を `~/px4-venv` に作り、有効にする。Ubuntuでは、仮想環境を作るのに要る部品の一部（仮想環境に `pip` を入れる `ensurepip`）が、Pythonの本体とは別のパッケージに分かれているので、先に `python3-venv` を入れる。`--system-site-packages` は、仮想環境の中からも、aptで入れたPythonのパッケージを使えるようにする指定である。
 
 ```bash
+sudo apt install python3-venv
+
 python3 -m venv --system-site-packages ~/px4-venv
 
 source ~/px4-venv/bin/activate
@@ -205,14 +207,34 @@ source ~/px4-venv/bin/activate
 command -v python3
 ```
 
-**期待する結果**（`<username>` は、各自のユーザー名）:
+**期待する結果**（`command -v python3`。`<username>` は、各自のユーザー名）:
 
 ```text
 (px4-venv) $ command -v python3
 /home/<username>/px4-venv/bin/python3
 ```
 
-プロンプトの先頭に `(px4-venv)` が付き、`python3` が仮想環境の中のものになっていれば、仮想環境が有効になっている。`python3 -m venv` が `ensurepip is not available` のエラーで止まる場合は、`sudo apt install python3-venv` を実行してからやり直す。
+`apt install` は、エラー（`E:` で始まる行）が出ずにプロンプトへ戻れば成功である（既に入っている場合は、`is already the newest version` と表示される）。プロンプトの先頭に `(px4-venv)` が付き、`python3` が仮想環境の中のものになっていれば、仮想環境が有効になっている。
+
+`python3-venv` を入れずに `python3 -m venv` を実行すると、次のエラーで止まる。
+
+**期待する結果**（`python3-venv` が入っていない場合。抜粋。ソースから想定した表示。`<username>` は、各自のユーザー名）:
+
+```text
+$ python3 -m venv --system-site-packages ~/px4-venv
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.12-venv
+...
+Failing command: /home/<username>/px4-venv/bin/python3
+
+$ source ~/px4-venv/bin/activate
+bash: /home/<username>/px4-venv/bin/activate: No such file or directory
+```
+
+エラーが案内する `python3.12-venv` は、`python3-venv` を入れると一緒に入る。`~/px4-venv` のフォルダはできているが、作る途中で止まったので、有効にするためのファイル `bin/activate` がまだ無い。この場合は、この節の最初のコマンドを、`sudo apt install python3-venv` から順に実行し直す（途中までできたフォルダは、消さなくてよい）。
 
 仮想環境は、ターミナルごとに有効にする。**PX4のビルドと起動（4-3・4-5・6節）の前には、毎回 `source ~/px4-venv/bin/activate` を実行する。** 止めるときは `deactivate` を実行する。`~/.bashrc` に有効にする行を書くと、ROS 2のノードを動かすターミナルでも仮想環境が有効になってしまうので、書かない。
 
@@ -599,6 +621,7 @@ make: *** [Makefile:227: px4_sitl] Interrupt
 ## つまずきやすい点
 
 - **ビルドが非常に遅い・権限のエラーが出る**: `/mnt/c` などWindowsのドライブの下で作業している。ホーム（`~`）の下にソースを置く（4-2）。
+- **`python3 -m venv` が `ensurepip is not available` で止まる・`~/px4-venv/bin/activate` が無いと表示される**: `python3-venv` のパッケージが入っていない。`sudo apt install python3-venv` を実行してから、仮想環境を作り直す（4-1）。
 - **`make px4_sitl` が、Pythonのモジュールが無い（`ModuleNotFoundError`）で止まる**: 仮想環境が有効になっていない。`source ~/px4-venv/bin/activate` を実行し、プロンプトの先頭に `(px4-venv)` が付いていることを確かめてからやり直す（4-1）。
 - **`ninja: error: unknown target 'gz_x500'` で止まる**: PX4の公式の文書は、`make distclean` で生成物を消してから、もう一度 `make px4_sitl gz_x500` を実行するよう案内している。
 - **`gz` が見つからない**: ROS 2を読み込んでいない。`source /opt/ros/jazzy/setup.bash` を実行する（3節）。
@@ -615,4 +638,5 @@ make: *** [Makefile:227: px4_sitl] Interrupt
 - 5節のライブラリの導入とAppImageの扱いは、QGroundControlの公式の文書（[Download and Install](https://docs.qgroundcontrol.com/master/en/qgc-user-guide/getting_started/download_and_install.html)）の手順を参考に書いた。AppImageの取得元は、QGroundControlのGitHubのリリース（[v5.1.5](https://github.com/mavlink/qgroundcontrol/releases/tag/v5.1.5)）。
 - 3節の `gz sim --version` の表示は、Gazebo（Open Source Robotics Foundation、Apache License 2.0）の表示。
 - 4〜6節の期待する結果は、PX4（PX4-Autopilot）・Gazebo・QGroundControlと、apt・pip・git・wget等のツールが出した表示を、筆者の環境で実行して抜粋したもの（説明に要る行に絞り、ユーザー名・ホスト名・日時・実測値の一部を伏せた）。
+- 4-1の `python3-venv` が無いときのエラーの表示は、実行したものではなく、Ubuntu 24.04のPython 3.12（`libpython3.12-stdlib`）の `venv/__init__.py` にあるメッセージから、説明に要る行を抜粋したもの（Python Software Foundation、[PSF License](https://docs.python.org/3.12/license.html)。Debian・Ubuntuのパッケージで加えられた変更を含む）。
 - WSL2の導入: [Install WSL](https://learn.microsoft.com/windows/wsl/install)（Microsoft）
