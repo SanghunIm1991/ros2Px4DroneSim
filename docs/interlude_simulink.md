@@ -1118,7 +1118,7 @@ average rate: 10.0
 
 ### 8-3. ミラーモードを使う場合（道1）
 
-WSLには、NATのほかに、ミラーモードがある（Windows 11 22H2以降）。Microsoftの文書は、マルチキャストに対応することを利点に挙げている。4-3節の方法で通らないときの、次の手になる。ただし、GitHubのWSLのリポジトリには、ミラーモードでマルチキャストが通らないという報告が複数あり（[#12122](https://github.com/microsoft/WSL/issues/12122)、[#13521](https://github.com/microsoft/WSL/issues/13521)、[#10614](https://github.com/microsoft/WSL/discussions/10614)）、通ることを当てにはできない。
+WSLには、NATのほかに、ミラーモードがある（Windows 11 22H2以降）。Microsoftの文書は、マルチキャストに対応することを利点に挙げている。4-3節の方法で通らないときの、次の手になる。ただし、GitHubのWSLのリポジトリには、ミラーモードでマルチキャストが通らないという報告が複数あり（[#12122](https://github.com/microsoft/WSL/issues/12122)、[#10614](https://github.com/microsoft/WSL/discussions/10614)。後者には、設定を変えて通ったという返信もある）、通ることを当てにはできない。
 
 切り替えは、Windowsのユーザーのフォルダの `.wslconfig` で行い、WSLのすべての環境に効く。切り替える前に、次の3つを知っておく。
 
