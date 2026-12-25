@@ -58,6 +58,11 @@ the author (SanghunIm1991) and the license are credited.
    - 「期待する結果」等に載せたコマンドの出力: 各ツールの表示
      （例: docs/setup_px4_gazebo.md の3節の `gz sim --version` の表示は、
      Gazebo（Open Source Robotics Foundation）, Apache License 2.0）
+   - docs/setup_px4_gazebo.md の4-1で抜粋した、Pythonの venv の
+     エラーのメッセージ（venv/__init__.py）:
+     Python Software Foundation, PSF License
+     （全文: https://docs.python.org/3.12/license.html 。
+     Debian・Ubuntuのパッケージで加えられた変更を含む）
    - docs/phase2_ros2_observe.md の2-4節で抜粋した型の定義:
      px4_msgs, Copyright (c) 2019, PX4 Development Team, BSD 3-Clause License
      （全文: https://github.com/PX4/px4_msgs/blob/release/1.17/LICENSE）

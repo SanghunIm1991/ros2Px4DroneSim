@@ -4,6 +4,12 @@
 
 確かめた表示は、ユーザー名・ホスト名・PCの実測値（処理時間・速さ等）を伏せてから手順書に載せる。伏せる部分は、`<username>`・`<hostname>`・`<time>` のように英字の置き換えにする。日時は伏せず、実際の値のまま載せる（2026-10-31、ユーザー判断）。
 
+## 環境構築（[`docs/setup_px4_gazebo.md`](../docs/setup_px4_gazebo.md)）
+
+| 節 | 確かめること | 今の記述（想定） |
+|---|---|---|
+| 4-1 | `python3-venv` が入っていない環境で `python3 -m venv` を実行したときの表示と、`python3-venv` を入れたあと、途中までできた `~/px4-venv` を消さずに作り直せるか | `ensurepip is not available` のエラーで止まり、`bin/activate` は無い。消さずに作り直せる（Python 3.12の `venv` のソースから想定） |
+
 ## フェーズ1（[`docs/phase1_first_flight.md`](../docs/phase1_first_flight.md)）
 
 2026-10-31に作成。起動・QGCでの離陸と着陸のT1の表示、QGCの起動した直後の表示、Gazeboの右クリックのメニューは確かめた。同じ日に、5節・6節のT1の表示（`commander status`・`commander takeoff`・`listener vehicle_local_position`・`commander mode auto:rtl`・`commander land`）と、7節の止めたときの表示も確かめた。

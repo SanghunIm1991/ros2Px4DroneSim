@@ -8,7 +8,7 @@ WindowsのPCのWSL2（Windowsの上でLinuxを動かす仕組み）に入れたU
 
 > **この手順書の位置づけ**: WSL2・Ubuntu・ROS 2の導入（2節）は、親プロジェクトの [環境構築の手順書](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/setup_wsl2_ros2.md) と同じもので、ここには最低限の実行の手順だけを載せる。各手順の意味や、つまずいたときの詳しい対処は、そちらを読む。親プロジェクトの手順書で既にROS 2 Jazzyを導入している場合は、2節は2-4の確認だけでよい。PX4・Gazebo・QGroundControlの導入（3〜5節）は、この教材で書いたもの。PCとROS 2の導入から始める場合も、この手順書だけで進められる。
 >
-> **期待する結果の出どころ**: 2節の表示は、親プロジェクトの手順書と同じもの（そこでの注記のとおり、筆者の環境で確かめたものと、仕様から想定したものが混ざる）。3節の `gz sim --version` の表示と、4-1の仮想環境の表示、4-2のソースの取得の表示、4-3の導入のスクリプトの表示、4-4の2通りのGazeboの表示、4-5のビルドの表示、5節のQGroundControlの導入の表示、6節のT1とT2の表示は、筆者の環境で確かめたもの。ただし、4-1の `python3-venv` が無いときのエラーの表示は、実際に起こして確かめたものではなく、Ubuntu 24.04のPython 3.12の `venv` のソースから想定したもの。版の数字・時刻・パスなど、環境や実行ごとに変わる部分は、その旨を各所に書いた。
+> **期待する結果の出どころ**: 2節の表示は、親プロジェクトの手順書と同じもの（そこでの注記のとおり、筆者の環境で確かめたものと、仕様から想定したものが混ざる）。3節の `gz sim --version` の表示と、4-1の仮想環境の表示、4-2のソースの取得の表示、4-3の導入のスクリプトの表示、4-4の2通りのGazeboの表示、4-5のビルドの表示、5節のQGroundControlの導入の表示、6節のT1とT2の表示は、筆者の環境で確かめたもの。ただし、4-1の `python3-venv` が無いときのエラーの表示は、実際に起こして確かめたものではなく、Ubuntu 24.04のPython 3.12の `venv` のソースから想定したもの。4-1の `sudo apt install python3-venv` の結果の説明も、この節の手順として実行して確かめたものではなく、aptの一般的な表示から書いたもの。版の数字・時刻・パスなど、環境や実行ごとに変わる部分は、その旨を各所に書いた。
 
 ## 0. 学習目標と完了条件
 
@@ -33,7 +33,7 @@ WindowsのPCのWSL2（Windowsの上でLinuxを動かす仕組み）に入れたU
 |---|---|---|---|
 | ROS 2 Jazzy | ROS 2のノードとツール | aptのパッケージ（`/opt/ros/jazzy`） | 2節 |
 | Gazebo Harmonic（ROS 2のパッケージ） | 3Dの物理シミュレータと、ROS 2とつなぐ道具（`ros_gz`） | aptのパッケージ `ros-jazzy-ros-gz`（`/opt/ros/jazzy` の下） | 3節 |
-| PX4専用のPythonの仮想環境 | PX4のビルドに要るPythonのパッケージを、ROS 2のPythonと分けて入れる | `~/px4-venv` | 4-1 |
+| PX4専用のPythonの仮想環境 | PX4のビルドに要るPythonのパッケージを、ROS 2のPythonと分けて入れる | `~/px4-venv`（作るのに要る `python3-venv` は、aptで入れる） | 4-1 |
 | PX4のソース（v1.17.0） | フライトコントローラのソフトウェア。PC上でシミュレーションとして動かす（SITL） | `~/PX4-Autopilot` | 4-2 |
 | PX4のビルドの道具・Gazebo Harmonic（Gazebo公式のパッケージ） | PX4のビルドと、PX4のシミュレーションが使うGazebo | PX4の導入のスクリプトがaptで入れる | 4-3 |
 | QGroundControl（v5.1.5） | 地上局のソフトウェア。機体の位置を地図で見て、離陸・移動・着陸を指示する | `~/qgc` にAppImage（1つのファイルで動くアプリの形）を置く | 5節 |
@@ -637,6 +637,6 @@ make: *** [Makefile:227: px4_sitl] Interrupt
 - 4-2の `git clone`・`git checkout`・`make submodulesclean`、4-3の `ubuntu.sh` の実行とWSLの再起動、4-5と6節の `make` のコマンドは、PX4の公式の文書（PX4 User Guide v1.17: [Windows Development Environment (WSL2-Based)](https://github.com/PX4/PX4-Autopilot/blob/release/1.17/docs/en/dev_setup/dev_env_windows_wsl.md)、[Git Examples](https://github.com/PX4/PX4-Autopilot/blob/release/1.17/docs/en/contribute/git_examples.md)、[Building PX4 Software](https://github.com/PX4/PX4-Autopilot/blob/release/1.17/docs/en/dev_setup/building_px4.md)、[Gazebo Simulation](https://github.com/PX4/PX4-Autopilot/blob/release/1.17/docs/en/sim_gazebo_gz/index.md)、Dronecode/PX4、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）の手順に従ったもの。仮想環境の中で実行する形と、`--no-nuttx` の指定は、この教材で加えた（改変あり）。4-3のスクリプトの説明は、v1.17.0の [`Tools/setup/ubuntu.sh`](https://github.com/PX4/PX4-Autopilot/blob/v1.17.0/Tools/setup/ubuntu.sh) を読んで、自分の言葉でまとめたもの。
 - 5節のライブラリの導入とAppImageの扱いは、QGroundControlの公式の文書（[Download and Install](https://docs.qgroundcontrol.com/master/en/qgc-user-guide/getting_started/download_and_install.html)）の手順を参考に書いた。AppImageの取得元は、QGroundControlのGitHubのリリース（[v5.1.5](https://github.com/mavlink/qgroundcontrol/releases/tag/v5.1.5)）。
 - 3節の `gz sim --version` の表示は、Gazebo（Open Source Robotics Foundation、Apache License 2.0）の表示。
-- 4〜6節の期待する結果は、PX4（PX4-Autopilot）・Gazebo・QGroundControlと、apt・pip・git・wget等のツールが出した表示を、筆者の環境で実行して抜粋したもの（説明に要る行に絞り、ユーザー名・ホスト名・日時・実測値の一部を伏せた）。
+- 4〜6節の期待する結果（次の行に書く、4-1の `python3-venv` が無いときのエラーの表示を除く）は、PX4（PX4-Autopilot）・Gazebo・QGroundControlと、apt・pip・git・wget等のツールが出した表示を、筆者の環境で実行して抜粋したもの（説明に要る行に絞り、ユーザー名・ホスト名・日時・実測値の一部を伏せた）。
 - 4-1の `python3-venv` が無いときのエラーの表示は、実行したものではなく、Ubuntu 24.04のPython 3.12（`libpython3.12-stdlib`）の `venv/__init__.py` にあるメッセージから、説明に要る行を抜粋したもの（Python Software Foundation、[PSF License](https://docs.python.org/3.12/license.html)。Debian・Ubuntuのパッケージで加えられた変更を含む）。
 - WSL2の導入: [Install WSL](https://learn.microsoft.com/windows/wsl/install)（Microsoft）
