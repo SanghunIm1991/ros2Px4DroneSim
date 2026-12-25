@@ -110,6 +110,8 @@ flowchart LR
 | U6 | 両方の道 | 位置と合図 | 2つの道を同時に使う | 5-6 |
 | U7 | PX4の中 | U5のモデル | コードの生成（Embedded Coder） | 5-7 |
 
+使う型の定義は、[`VehicleLocalPosition`](https://github.com/PX4/px4_msgs/blob/release/1.16/msg/VehicleLocalPosition.msg)・[`VehicleStatus`](https://github.com/PX4/px4_msgs/blob/release/1.16/msg/VehicleStatus.msg)・[`OffboardControlMode`](https://github.com/PX4/px4_msgs/blob/release/1.16/msg/OffboardControlMode.msg)・[`TrajectorySetpoint`](https://github.com/PX4/px4_msgs/blob/release/1.16/msg/TrajectorySetpoint.msg)・[`VehicleCommand`](https://github.com/PX4/px4_msgs/blob/release/1.16/msg/VehicleCommand.msg)・[`VehicleCommandAck`](https://github.com/PX4/px4_msgs/blob/release/1.16/msg/VehicleCommandAck.msg)・[`DebugVect`](https://github.com/PX4/px4_msgs/blob/release/1.16/msg/DebugVect.msg) にある。
+
 R1〜R2はネットワーク、R3はPX4の側、R4〜R8は型とQoS、R9〜R10はSimulinkのモデルを確かめている。uORBの道は、ROS 2の道とは別の通り道なので、R1〜R10が通らなくても、U1〜U5は試せる。
 
 ## 2. 版をそろえる
@@ -171,7 +173,9 @@ MathWorksは、PX4 v1.16.1とビルドの道具を入れたUbuntu 22.04の環境
 3. Python 3.8.2と、PX4のソースの場所の画面を進める。場所は、`~/myPX4/PX4-Autopilot` が初めから入っている。
 4. **PX4 Autopilot** の選択で、**PX4 Host Target**（PCの上で動かすPX4。SITLのこと）を選ぶ。**Build Target** は `px4_sitl_default` である。
 5. PX4の標準の制御器を無効にするかを尋ねる画面では、**無効にしない**（チェックを入れない）。無効にすると、6節で機体が飛ばない。
-6. **Build Firmware** でビルドし、**Launch PX4 Host Target and jMAVSim** で動くことを確かめる。確かめたら、開いたPX4とjMAVSimの画面を閉じる。
+6. **Build Firmware** でビルドし、**Launch PX4 Host Target and jMAVSim** で動くことを確かめる。確かめたら、開いたPX4とjMAVSimの画面を閉じる。この画面が出ない場合は、そのまま終えて、3-2節で動くことを確かめる（公式の文書に、Host Targetではこの画面が出ないとする記述もある）。
+
+SIHとWindowsの間の通信に、UDPを中継する `socat` が要ることがある。22.04の環境（3-2節の `wsl -d PX4-Ubuntu-22.04` で開く）で `which socat` を実行し、場所が表示されなければ、`sudo apt update` と `sudo apt install socat` で入れる。
 
 この画面は、QGroundControlの4.3.0をWindowsに入れることも勧める。この章では、フェーズ1で入れたT2のQGCを使う。WSLどうしはネットワークを共有しているので、T2のQGCは、設定なしで22.04のPX4につながる（推定）。文書のとおりにWindowsの4.3.0を使う場合は、[MathWorksの手順](https://www.mathworks.com/help/uav/px4/ug/deployment-using-px4hosttarget-jmavsim.html) の「Configuring QGC」で、WSLのアドレスを登録する。
 
@@ -337,7 +341,7 @@ R1とR2では、PX4を使わない。T1とT3は止めておいてよい。
 
 ### 4-1. R1: WSLからWindowsへ、文字を送る
 
-PX4は使わず、標準の型だけで確かめる。T5で、文字を送り続ける。
+PX4は使わず、標準の型（文字を1つ持つ [`std_msgs/msg/String`](https://github.com/ros2/common_interfaces/blob/jazzy/std_msgs/msg/String.msg)）だけで確かめる。T5で、文字を送り続ける。
 
 ```bash
 # T5
@@ -469,7 +473,7 @@ setenv("FASTRTPS_DEFAULT_PROFILES_FILE", "C:\px4sl\DEFAULT_FASTRTPS_PROFILES.xml
 
 ### 4-4. R3: PX4のトピックを、WSLの中で受け取る
 
-Windowsはまだ使わない。PX4とAgentがつながっていることだけを確かめる。T1でPX4（3-2節と同じ）、T2でQGC、T3でAgentを起動する。4-3節で設定のファイルを使った場合は、T3でも、Agentの前に4-3節の `export` の行を実行する。
+Windowsはまだ使わない。PX4とAgentがつながっていることだけを確かめる。T1でPX4（3-2節と同じ）、T2でQGC、T3でAgentを起動する。4-3節で設定のファイルを使った場合は、T3でも、Agentの前に4-3節の `export` の行を実行する（Agentも同じ設定を読むと考えられるが、確かめていない。推定）。
 
 ```bash
 # T1
@@ -525,6 +529,8 @@ T3に `session established` が出て、一覧に `/fmu/out/...` が並べば、
 R3の状態のまま、同じトピックをWindowsで受け取る。新しく加わるのは、3-5節で作った型と、QoSの設定である。
 
 ```matlab
+clear node sub pub
+
 node = ros2node("/sl_check");
 
 subPos = ros2subscriber(node, "/fmu/out/vehicle_local_position", ...
@@ -663,7 +669,7 @@ stat = receive(subStat, 10); stat.arming_state
 
 **期待する結果**（想定）: 返事の1つ目が `400`（送った指令の番号）、2つ目が `0`（受け付けた）、最後の `arming_state` が `2`（アーム中）になる。T1には `Armed by external command` が出る。約10秒後に、自動でディスアームする。
 
-2つ目が `0` 以外なら、指令は届いたが、PX4が断っている。`1` は一時的な拒否、`2` は拒否である。T1の表示に理由が出る。QGCがつながっていないと、アームは断られる。返事が空のままなら、指令が届いていないか、返事の受け取りに失敗している。T1で `listener vehicle_command` を見て、どちらかを見分ける。
+2つ目が `0` 以外なら、指令は届いたが、PX4が断っている。`1` は一時的な拒否、`2` は拒否である。T1の表示に理由が出る。QGCがつながっていないと、アームは断られることがある（`gz_x500` では断られる。SIHの機体で同じかは確かめていない）。返事が1つも届いていないと、`subAck.LatestMessage` が空（`[]`）なので、`command` を取り出す行がエラーになる（推定）。その場合は、指令が届いていないか、返事の受け取りに失敗している。T1で `listener vehicle_command` を見て、どちらかを見分ける。
 
 ここまでで、ROS 2の道の部品（型・QoS・両方の向き）は、すべて通ったことになる。残りは、Simulinkのモデルの側だけである。
 
@@ -798,7 +804,7 @@ cd ~/myPX4/PX4-Autopilot/build/px4_sitl_default
 
 ### 5-3. U3: 状態を、uORB Readで読む
 
-同じモデルに、uORB Readをもう1つ足し、`VehicleStatus` を選ぶ。トピックは `vehicle_status` である。uORBでは、名前に `_v1` は付かない（版の印は、ROS 2へ出すときに付く）。Bus Selectorで `arming_state` と `nav_state` を選び、Displayにつないで、**Run with IO** を押す。
+同じモデルに、uORB Readをもう1つ足し、`VehicleStatus` を選ぶ。トピックは `vehicle_status` である。**Sample time** は、U2と同じ `0.1` にする（既定は `0.001` で、そのままだとシミュレーションの時間がとても遅くなる）。この後の節で足すuORB Readも、同じである。uORBでは、名前に `_v1` は付かない（版の印は、ROS 2へ出すときに付く）。Bus Selectorで `arming_state` と `nav_state` を選び、Displayにつないで、**Run with IO** を押す。
 
 QGCをつなぎ（T2）、QGCから離陸させる。
 
@@ -852,7 +858,7 @@ TOPIC: debug_vect
 
 同じPX4に、2つの道から同時につなぐ。PX4の起動のスクリプトは、uXRCE-DDSのクライアントも起動するので、Simulinkが起動したPX4も、Agentにつながるはずである（推定）。
 
-U5のモデルを **Run with IO** で動かしたまま、T3でAgentを起動し、T5で位置を見る。
+U5のモデルを **Run with IO** で動かしたまま、T3でAgentを起動し、T5で位置を見る。4-3節で設定のファイルを使った場合は、T3とT5で、先に4-3節の `export` の行を実行する。
 
 ```bash
 # T3
@@ -868,7 +874,7 @@ ros2 topic echo /fmu/out/vehicle_local_position --field z
 
 **期待する結果**（想定）: T5に流れる `z` が、SimulinkのDisplay（uORB Read）の `z` と、ほぼ同じになる。QGCから離陸させると、両方が一緒に負の向きに動く。**ROS 2の道とuORBの道が、同じ値を見ている**ことが分かる。
 
-次に、ROS 2から入れて、uORBから読む。モデルにuORB Readを足して `OffboardControlMode` を選び、`position` をDisplayにつないで動かす。T5で送る。
+次に、ROS 2から入れて、uORBから読む。モデルを止め、uORB Readを足して `OffboardControlMode` を選び、`position` をDisplayにつなぐ。uORBを読み書きするブロックが5つになるので、uORB Readの **Sample time** を、すべて `0.2` に変える（5-5節の目安）。もう一度 **Run with IO** で動かし、T5で送る。
 
 ```bash
 # T5
@@ -890,6 +896,8 @@ ros2 topic pub -r 10 /fmu/in/offboard_control_mode px4_msgs/msg/OffboardControlM
 **期待する結果**（想定）: U5と同じように、`x` のConstantを変えると、Displayが変わる。見た目は同じでも、読み書きは、すべてPX4の中で行われている。T6の `./bin/px4-listener debug_vect` でも、同じ値が見える。
 
 制御器を作って飛ばすのは、この形になってからにする。Connected I/Oで制御の輪を閉じることは、MathWorksの文書も勧めていない。やり取りに時間がかかり、速い周期に追いつかないからである。
+
+この後にT1で起動するPX4には、作ったモジュールが残っていて、一緒に動くことがある（推定）。U5のモデルは `debug_vect` に書くだけなので、6節の飛行への影響は小さいと考えられる。
 
 ## 6. 確かめた部品を組み合わせて、飛ばす（道1）
 
@@ -988,7 +996,7 @@ end
 |---|---|---|
 | `/fmu/in/vehicle_command` | `px4_msgs/VehicleCommand` | `timestamp`・`command`・`param1`・`param2` は入力から。`target_system`・`target_component`・`source_system`・`source_component` は `1`、`from_external` は `true` のConstantから |
 
-3つのPublishのブロックのQoSは、既定（Reliable・Volatile）のままでよい。フェーズ3のPythonのノードも、既定のQoSで送っている。Blank Messageの **Sample time** は `-1` にする（Enabled Subsystemの中では、外の周期に従わせる。推定。エラーになる場合は、既定の `inf` に戻す）。Constantのブロックは、**Signal Attributes** の **Output data type** を **Inherit: Inherit via back propagation** にすると、つないだ先の型に合う。
+3つのPublishのブロックのQoSは、既定（Reliable・Volatile）のままでよい。フェーズ3のPythonのノードも、既定のQoSで送っている。Blank Messageの **Sample time** は、既定の `inf` のままにする（中身の変わらない空のメッセージを出すだけなので、毎回計算し直さなくてよい）。Bus Assignmentに入る値は、外の周期で変わる（推定）。Constantのブロックは、**Signal Attributes** の **Output data type** を **Inherit: Inherit via back propagation** にすると、つないだ先の型に合う。
 
 モデルができたら、**Update Model** を押し、型や大きさのエラーが無いことを確かめる。
 
@@ -1116,7 +1124,7 @@ WSLには、NATのほかに、ミラーモードがある（Windows 11 22H2以�
 
 - **4-3節のファイルの書き方が変わる**: WindowsとWSLが同じアドレスを持つので、相手のアドレスとして、両側とも `127.0.0.1` だけを書く。
 - **共有メモリの取り違えが起きうる**: Fast DDSは、同じコンピュータの中の相手とは、ネットワークの代わりに共有メモリで話そうとする。ミラーモードでは、アドレスが同じなので、別のOSなのに同じコンピュータだと取り違えることがありうる（推定）。一覧には出るのに値が届かず、QoSも正しいなら、両側で環境変数 `FASTDDS_BUILTIN_TRANSPORTS` を `UDPv4` にして、共有メモリを使わせないようにする。
-- **外から届く範囲が変わる**: ミラーモードでは、同じLANのほかの機器から、WSLへ直接つなげるようになる。Agentは、PCのすべてのネットワークの口で待ち受けるので、信頼できるネットワークでだけ使う。
+- **外から届く範囲が変わる**: ミラーモードでは、Hyper-Vのファイアウォールで受信を許すと、同じLANのほかの機器から、WSLへ直接つなげるようになる。Agentは、PCのすべてのネットワークの口で待ち受けるので、信頼できるネットワークでだけ使う。
 
 ネットワークの形を戻すには、`.wslconfig` に足した行を消し、`wsl --shutdown` でWSLを起動し直す。項目の書き方は、[Advanced settings configuration in WSL](https://learn.microsoft.com/en-us/windows/wsl/wsl-config) にある。
 
