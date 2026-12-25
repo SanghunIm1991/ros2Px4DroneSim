@@ -457,7 +457,7 @@ Gazeboの画面に、上に小さな円柱を載せた機体が現れる。模�
 
 ### 6-2. Gazeboのトピックと、ROS 2の値を見る
 
-フェーズ4の4節・5節と同じ手順で、トピックを確かめ、ROS 2へ中継する。トピックの名前の中の機体の名前が、`x500_lidar_360_0` に変わる。
+フェーズ4の4節・5節と同じ手順で、トピックを確かめ、ROS 2へ中継する。トピックの名前の中の機体の名前が、`x500_lidar_360_0` に変わる。中継する型は、フェーズ4と同じ [`sensor_msgs/msg/LaserScan`](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/LaserScan.msg) である。
 
 ```bash
 # T5

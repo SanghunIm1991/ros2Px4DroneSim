@@ -220,7 +220,7 @@ QGCの **Application Settings** の **Fly View** のタブの **Virtual joystick
 1. `CP_DIST` を−1のまま、6-2節と同じ操作をして、機体が壁にぶつかることを確かめる（ぶつかった後は、PX4のシミュレーションを止めて起動し直す）。衝突防止が何をしていたかを、6-2節の結果と比べて説明する。
 2. 衝突防止を有効にしたまま、QGCの **Go to location** で、壁1の向こう側（東へ8m）を指す。機体がHoldのモードで壁にぶつかることを確かめ、7節の表の「手動のモード以外では働かない」を確かめる。移動の間は操縦桿に触れない（触れるとPositionに切り替わり、衝突防止が働く。2-2節）。ぶつかった後は、PX4のシミュレーションを起動し直す。
 3. `CP_GUIDE_ANG` を0にして（`pxh> param set CP_GUIDE_ANG 0`）、6-3節と同じ操作をする。入力の向きが曲げられなくなり、壁に沿って動く速さが落ちることを確かめたら、30に戻す。
-4. フェーズ4の5節と6節の手順で、`parameter_bridge` とRViz2を並べて起動し、6-2節で止まったときの壁の点の直線が、2mより遠い位置にあることを確かめる。コマンドは次のとおりである。RViz2では、フェーズ4の6-2節のとおり、**Fixed Frame** を `link` にし、**Add** の **By topic** で `/scan` の **LaserScan** を足して、**Size (m)** を `0.05` にする。
+4. フェーズ4の5節と6節の手順で、`parameter_bridge` とRViz2を並べて起動し、6-2節で止まったときの壁の点の直線が、2mより遠い位置にあることを確かめる。中継する型は、[`sensor_msgs/msg/LaserScan`](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/LaserScan.msg) である。コマンドは次のとおりである。RViz2では、フェーズ4の6-2節のとおり、**Fixed Frame** を `link` にし、**Add** の **By topic** で `/scan` の **LaserScan** を足して、**Size (m)** を `0.05` にする。
 
 ```bash
 # T4

@@ -84,7 +84,9 @@ echo "== 3-2 新しい外部のURL（未pushの追加行。実在を確かめる
 for u in $(added | grep -oP 'https?://[^ )>|`）、。"]+' | sort -u); do
     if [ "$EXTERNAL" -eq 0 ]; then echo "$u"; continue; fi
     r=$(echo "$u" | sed -E 's#^https://github\.com/([^/]+)/([^/]+)/blob/#https://raw.githubusercontent.com/\1/\2/#')
-    echo "$(curl -s -o /dev/null -w '%{http_code}' -I -L --max-time 20 "$r") $u"
+    c=$(curl -s -o /dev/null -w '%{http_code}' -I -L --max-time 20 "$r")
+    [ "$c" = 405 ] && c=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 40 "$r")  # HEADを断るサイトは、GETで確かめ直す
+    echo "$c $u"
 done
 
 echo "== 3-4 読む順番と書き方（今の版。表示があれば直す。見方は点検の文書の3-2節）"

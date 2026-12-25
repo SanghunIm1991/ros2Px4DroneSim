@@ -101,7 +101,7 @@ PX4は、Gazeboから、LiDARの値も直接受け取っている（フェーズ
 
 ### 1-1. シミュレーションと中継
 
-PX4のシミュレーションは、起動し直してから使う（位置の原点を、機体が現れた地点にするため。フェーズ3の5節）。T1からT4を、フェーズ4とフェーズ2と同じように起動する。T4の中継には、フェーズ6-1の2-4節の時刻の設定（`-p override_timestamps_with_wall_time:=true`）を足す。
+PX4のシミュレーションは、起動し直してから使う（位置の原点を、機体が現れた地点にするため。フェーズ3の5節）。T1からT4を、フェーズ4とフェーズ2と同じように起動する。T4の中継には、フェーズ6-1の2-4節の時刻の設定（`-p override_timestamps_with_wall_time:=true`）を足す。中継する型は、[`sensor_msgs/msg/LaserScan`](https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs/msg/LaserScan.msg) である。
 
 ```bash
 # T1
